@@ -1,0 +1,72 @@
+/* Bildschirm-Anpassungen für die Kapitel in der App (Druck bleibt unverändert) */
+@media screen{
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+  html,body{background:#fdf6ec!important}
+  body{padding-top:0!important}
+  .app-leiste{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:4px;background:#fdf6eceb;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ead9c8;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;margin:0 0 12px;font-family:Poppins,system-ui,sans-serif;zoom:1}
+  html.k-zoom .app-leiste,html.k-zoom .app-inhalt,html.k-zoom .app-fuss{zoom:calc(1/var(--kz,1))}
+  .app-titel{flex:1;font-family:Lora,serif;font-weight:700;color:#5b3d38;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .app-knopf{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:0;background:none;border-radius:50%;cursor:pointer;color:#5b3d38}
+  .app-knopf:active{background:#f3e3d3}
+  .app-knopf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .app-inhalt{position:fixed;z-index:60;top:calc(56px + env(safe-area-inset-top));right:8px;left:8px;max-width:460px;margin-left:auto;max-height:70vh;overflow:auto;background:#fffaf3;border:1px solid #ead9c8;border-radius:18px;box-shadow:0 10px 40px #5b3d3833;padding:14px 18px;font:15px/1.4 Poppins,system-ui,sans-serif}
+  .app-inhalt{display:block!important;gap:0!important;border-bottom:1px solid #ead9c8}
+  .app-inhalt[hidden]{display:none!important}
+  .app-inhalt h2{font:700 18px Lora,serif;color:#5b3d38;margin:0 0 6px}
+  .app-inhalt ol{margin:0;padding-left:22px}
+  .app-inhalt li{margin:0;padding:0}
+  .app-inhalt a{display:block;padding:7px 0;color:#3f3a47;text-decoration:none;border-bottom:1px solid #f1e6da}
+  .app-fuss{text-align:center;padding:24px 0 calc(32px + env(safe-area-inset-bottom));font:15px Poppins,system-ui,sans-serif}
+  .app-fuss a{color:#c47a5e;text-decoration:none;font-weight:600}
+
+  /* Druckseiten werden zu fließenden Karten */
+  section.page,.page{width:auto!important;max-width:148mm!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0 auto 14px!important;border-radius:16px!important;box-shadow:0 2px 14px #5b3d381c!important;break-after:auto!important}
+  .page .fuss,.page::after{display:none!important}
+  main{padding:0 8px}
+  body > nav.scroll{display:none!important}
+
+  /* Aufklappbare Kästen: antippen für mehr */
+  details.app-mehr{margin:2.5mm 0;border:1px dashed #c9b3a3;border-radius:12px;background:#fffaf3b3;clear:both}
+  details.app-mehr > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;font-family:Poppins,system-ui,sans-serif;font-weight:600;color:#5b3d38}
+  details.app-mehr > summary::-webkit-details-marker{display:none}
+  details.app-mehr > summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #c47a5e;border-bottom:2px solid #c47a5e;transform:rotate(-45deg);transition:transform .15s}
+  details.app-mehr[open] > summary::before{transform:rotate(45deg)}
+  details.app-mehr > summary::after{content:"antippen für mehr";margin-left:auto;font-weight:400;font-size:.8em;color:#a08a80}
+  details.app-mehr[open] > summary::after{content:"zuklappen"}
+  details.app-mehr > :not(summary){margin:0 10px 10px!important;border:0!important;box-shadow:none!important}
+  details.app-mehr > .box.fach > h3:first-child,details.app-mehr > .studien > .warum:first-child{display:none}
+  details.app-mehr > table{display:block;overflow-x:auto;width:auto!important}
+
+  /* Ausfüllen */
+  .app-feld{outline:none;cursor:text;min-height:1.6em;-webkit-user-modify:read-write-plaintext-only}
+  .app-feld:empty::before{content:attr(data-ph);color:#b9a79c;font-style:italic}
+  .app-feld:focus{background:#fff7d6!important;box-shadow:0 0 0 2px #f6dc94}
+  .app-tipp{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+  .app-tipp.app-an{background:#bcdcc6!important;border-color:#6fae86!important;color:#2f5c3e!important}
+  .app-tipp.app-an::after{content:"✓"}
+  span.tick.app-an::after{content:"✓";display:flex;align-items:center;justify-content:center;font-size:9px;color:#2f6b45}
+  input,textarea{font-size:max(16px,1em)}
+  .app-gespeichert{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#5b3d38;color:#fff;font:13px Poppins,sans-serif;padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:70}
+  .app-gespeichert.zeigen{opacity:.92}
+  mark.app-mark{background:#f6dc94;color:inherit;border-radius:2px}
+
+  .app-tabelle{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  /* Sanfte Kluglinge-Animationen: einmal "Hallo" beim Erscheinen, dann ruhiges Atmen */
+  svg.k-anim .k-fig{transform-box:fill-box;transform-origin:50% 100%}
+  svg.k-anim.k-sicht .k-fig{animation:k-hallo .9s cubic-bezier(.3,1.6,.5,1) both,k-atmen 5.5s ease-in-out .9s infinite;animation-delay:calc(var(--i,0)*.14s),calc(.9s + var(--i,0)*.7s)}
+  svg.k-anim.k-tipp .k-fig{animation:k-huepf .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*.08s)}
+  @keyframes k-hallo{0%{transform:translateY(10px) scale(.92);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+  @keyframes k-atmen{0%,100%{transform:none}50%{transform:scaleY(1.025) translateY(-.5px)}}
+  @keyframes k-huepf{0%,100%{transform:none}35%{transform:translateY(-9px) scaleY(1.04)}65%{transform:scaleY(.95)}}
+  img,svg{max-width:100%}
+  table{max-width:100%}
+}
+@media screen and (max-width:620px){
+  html.k-zoom{--kz:1.22}
+  html.k-zoom body{zoom:var(--kz)}
+  section.page,.page{border-radius:12px!important;padding-left:5mm!important;padding-right:5mm!important}
+  main{padding:0 4px}
+}
+@media print{.app-leiste,.app-inhalt,.app-fuss,.app-gespeichert{display:none!important}details.app-mehr > summary{display:none}}
+
+@media (prefers-reduced-motion:reduce){svg.k-anim .k-fig{animation:none!important}}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gut versorgt · deine Schwangerschafts-Broschüre</title>
+<meta name="claude:search" content="Web-App zu einer illustrierten Broschüre für Schwangere mit vier Kapiteln zu Ernährung und Mikrobiom, Bewegung und Schlaf, Nährstoffen und Medikamenten sowie Mythen und Wissenschaft. Man sucht im Volltext, klappt Studien und Hintergründe per Antippen auf, füllt Felder aus und führt im Bereich Mein Garten ein spielerisches Bewegungs- und Teller-Tagebuch mit Abzeichen. Warme Pastellfarben mit handgezeichneten Formfiguren, ähnlich einer Gesundheits- und Gewohnheits-App.">
+<meta name="description" content="Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere: Ernährung, Mikrobiom, Bewegung, Schlaf, Nährstoffe, Medikamente und Mythen.">
+<meta name="theme-color" content="#fdf6ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/start.css">
+</head>
+<body>
+<main class="start">
+  <section class="held">
+    {{HELD}}
+    <p class="kicker">Deine Broschüre</p>
+    <h1>Gut versorgt</h1>
+    <p class="lead">Ernährung, Bewegung, Schlaf, Nährstoffe und die großen Mythen der Schwangerschaft, so erklärt, wie die Forschung sie heute sieht.</p>
+  </section>
+
+  <section class="suche" id="suche" aria-label="Suche">
+    <label for="q" class="sr">In allen Kapiteln suchen</label>
+    <div class="suchfeld">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+      <input id="q" type="search" placeholder="Suchen, z. B. Folsäure, Kaffee, Schlaf …" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="vorschlaege" id="vorschlaege">
+      <button>Blutzucker</button><button>Präeklampsie</button><button>ASS</button><button>Koffein</button><button>Mikrobiom</button><button>Seitenschlaf</button>
+    </div>
+    <p class="treffer-info" id="treffer-info" aria-live="polite"></p>
+    <ol class="treffer" id="treffer"></ol>
+  </section>
+
+  <a class="garten-karte" href="garten.html">
+    <div class="garten-bild">{{GARTEN}}</div>
+    <div><p class="kicker">Jeden Tag ein bisschen</p><h2>Mein Garten</h2>
+    <p>Bewegung und Essen notieren, Mini-Gewohnheiten abhaken und zusehen, wie dein Garten wächst.</p>
+    <span class="garten-los" id="garten-stand">Los geht's →</span></div>
+  </a>
+
+  <section class="kapitel" id="kapitel" aria-label="Kapitel">
+    <h2 class="abschnitt">Die Kapitel</h2>
+    {{KACHELN}}
+  </section>
+
+  <section class="info">
+    <details class="karte-info">
+      <summary>So funktioniert die App</summary>
+      <ul>
+        <li><b>Antippen für mehr:</b> Kästen mit einem kleinen Pfeil klappen auf. Dort stehen Studien, Quellenabgleich und Infos für Fachpersonen.</li>
+        <li><b>Ausfüllen:</b> Alle Felder zum Ausfüllen kannst du direkt antippen und beschreiben. Häkchen setzt du durch Antippen.</li>
+        <li><b>Deine Einträge bleiben bei dir.</b> Sie werden nur auf diesem Gerät gespeichert und nirgendwohin geschickt.</li>
+        <li><b>Auf den Startbildschirm:</b> Im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen. Danach funktioniert die App auch ohne Internet.</li>
+      </ul>
+    </details>
+    <details class="karte-info">
+      <summary>Die Evidenz-Ampel</summary>
+      <p><span class="amp g">gut belegt</span> mehrere gute Studien oder Metaanalysen kommen zum gleichen Ergebnis.</p>
+      <p><span class="amp y">teilweise belegt</span> erste Hinweise, Studien widersprechen sich oder sind klein.</p>
+      <p><span class="amp o">kaum untersucht</span> kaum Daten oder nur Erfahrungswissen.</p>
+    </details>
+    <details class="karte-info">
+      <summary>Meine Einträge</summary>
+      <p id="eintraege-info">Noch keine Einträge gespeichert.</p>
+      <button class="knopf-leise" id="eintraege-loeschen" type="button">Alle meine Einträge auf diesem Gerät löschen</button>
+    </details>
+    <p class="hinweis">Diese Broschüre ersetzt keine Beratung durch deine Hebamme oder Ärztin. Bei Warnzeichen wende dich bitte sofort an deine Praxis oder Klinik.</p>
+  </section>
+</main>
+<script src="assets/start.js" defer></script>
+<script src="assets/anim.js" defer></script>
+</body>
+</html>

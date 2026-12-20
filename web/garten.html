@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mein Garten · Gut versorgt</title>
+<meta name="theme-color" content="#fdf6ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/garten.css">
+</head>
+<body>
+<header class="g-leiste">
+  <a class="g-knopf" href="index.html" aria-label="Zur Startseite"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="g-titel">Mein Garten</div>
+  <button class="g-knopf" id="g-tag-zurueck" aria-label="Vorheriger Tag"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
+  <button class="g-knopf" id="g-tag-vor" aria-label="Nächster Tag"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+</header>
+
+<main class="g-main">
+  <!-- Garten-Bühne -->
+  <section class="g-buehne" aria-label="Dein Garten">
+    <p class="g-gruss" id="g-gruss">Schön, dass du da bist.</p>
+    <svg id="g-garten" viewBox="0 0 360 142" role="img" aria-label="Garten: jede Pflanze ist ein Tag"></svg>
+    <div class="g-mama" id="g-mama">{{SVG:e01-mama-schwanger}}</div>
+    <div class="g-werte">
+      <div class="g-wert"><b id="g-tropfen">0</b><span>von <i id="g-ziel">5</i> Tropfen heute</span></div>
+      <div class="g-wert"><b id="g-kette">0</b><span>Tage Gewohnheits-Kette</span></div>
+      <div class="g-wert"><b id="g-woche-min">0</b><span>Bewegungs­minuten diese Woche</span></div>
+    </div>
+    <div class="g-balken" aria-hidden="true"><i id="g-balken"></i></div>
+    <p class="g-datum" id="g-datum"></p>
+  </section>
+
+  <!-- 1 Bewegung -->
+  <section class="g-karte" id="bewegung">
+    <div class="g-kopf"><div class="g-bild">{{SVG:s02-spaziergang-nach-dem-essen}}</div>
+      <div><p class="kicker">Notieren</p><h2>Wie hast du dich bewegt?</h2></div></div>
+    <div class="g-chips" id="g-arten" role="group" aria-label="Art der Bewegung"></div>
+    <div class="g-minuten">
+      <button class="g-rund" data-d="-5" aria-label="5 Minuten weniger">–</button>
+      <output id="g-min">10</output><span>Minuten</span>
+      <button class="g-rund" data-d="5" aria-label="5 Minuten mehr">+</button>
+    </div>
+    <button class="g-haupt" id="g-bew-dazu">Eintragen</button>
+    <ul class="g-liste" id="g-bew-liste"></ul>
+    <details class="app-mehr g-mehr"><summary>Wie viel ist gut?</summary>
+      <p>Empfohlen sind etwa <b>150 Minuten pro Woche</b> in moderater Intensität, verteilt auf mehrere Tage. Moderat heißt: Du kannst dich noch unterhalten, aber nicht mehr singen (Sprechtest). Jede Minute zählt, auch 10 Minuten Spazierengehen nach dem Essen.</p>
+      <p><span class="amp g">gut belegt</span> WHO 2020; ACOG 2020; Nationale Empfehlungen für Bewegung 2016/2017</p>
+      <p class="g-warn">Bei Blutungen, Fruchtwasserabgang, Wehen, Schwindel, Brustschmerz oder Atemnot vor der Belastung: Bewegung beenden und Praxis oder Klinik anrufen.</p>
+    </details>
+  </section>
+
+  <!-- 2 Essen -->
+  <section class="g-karte" id="essen">
+    <div class="g-kopf"><div class="g-bild">{{SVG:e02-tellermodell}}</div>
+      <div><p class="kicker">Notieren</p><h2>Was war auf deinem Teller?</h2></div></div>
+    <p class="g-klein">Kein Kalorienzählen. Tipp einfach an, was heute schon geklappt hat.</p>
+    <div class="g-mahlzeiten" id="g-mahlzeiten"></div>
+    <h3 class="g-unter">Bunter Darmgarten: welche Pflanzen heute?</h3>
+    <p class="g-klein">Jede neue Pflanze dieser Woche zählt: Gemüse, Obst, Vollkorn, Hülsenfrüchte, Nüsse, Samen, Kräuter.</p>
+    <div class="g-chips" id="g-pflanzen"></div>
+    <form class="g-eigene" id="g-pflanze-form"><input id="g-pflanze-neu" placeholder="Andere Pflanze, z. B. Fenchel" autocomplete="off"><button>+</button></form>
+    <p class="g-zaehler"><b id="g-pfl-woche">0</b> verschiedene Pflanzen diese Woche</p>
+    <details class="app-mehr g-mehr"><summary>Warum Vielfalt?</summary>
+      <p>Ballaststoffe aus vielen verschiedenen Pflanzen füttern unterschiedliche Darmbakterien. In einer großen Beobachtungsstudie hatten Menschen mit über 30 verschiedenen Pflanzen pro Woche ein vielfältigeres Mikrobiom als Menschen mit unter 10.</p>
+      <p><span class="amp y">teilweise belegt</span> McDonald et al. 2018 (American Gut, Beobachtungsstudie, keine Schwangeren); das Tellermodell selbst: <span class="amp g">gut belegt</span> als Empfehlung (Netzwerk Gesund ins Leben 2018).</p>
+    </details>
+  </section>
+
+  <!-- 3 Mikrogewohnheiten -->
+  <section class="g-karte" id="gewohnheiten">
+    <div class="g-kopf"><div class="g-bild">{{SVG:s12-mini-schritte}}</div>
+      <div><p class="kicker">Meine Mini-Gewohnheiten</p><h2>Klein, aber jeden Tag</h2></div></div>
+    <p class="g-klein">Wähle bis zu drei. Jede hängt an etwas, das du sowieso tust (Wenn-Dann).</p>
+    <div id="g-gw-heute" class="g-gw-heute"></div>
+    <details class="app-mehr g-mehr" id="g-gw-wahl-box"><summary>Gewohnheiten auswählen</summary>
+      <div id="g-gw-wahl" class="g-gw-wahl"></div>
+    </details>
+  </section>
+
+  <!-- 4 Auswertung -->
+  <section class="g-karte" id="auswertung">
+    <div class="g-kopf"><div class="g-bild">{{SVG:s06-hebamme-beraet}}</div>
+      <div><p class="kicker">Auswertung</p><h2>Deine Woche</h2></div></div>
+    <div class="g-woche" id="g-woche"></div>
+    <p class="g-legende"><i class="lb"></i> Bewegung (Minuten) <i class="lt"></i> Teller-Häkchen <i class="lg"></i> Gewohnheiten</p>
+    <div id="g-feedback" class="g-feedback"></div>
+  </section>
+
+  <!-- 5 Abzeichen -->
+  <section class="g-karte" id="abzeichen">
+    <div class="g-kopf"><div class="g-bild">{{SVG:m05-familie-team}}</div>
+      <div><p class="kicker">Belohnungen</p><h2>Deine Abzeichen</h2></div></div>
+    <div class="g-abzeichen" id="g-abzeichen"></div>
+  </section>
+
+  <section class="info">
+    <details class="karte-info">
+      <summary>Warum ein Spiel? Die Studien dahinter</summary>
+      <p><b>Selbstbeobachtung:</b> In der HealthyMoms-Studie (Schweden) hingen mehr Einträge in der App, vor allem zur Bewegung, mit etwas weniger Gewichtszunahme und besserer Ernährungsqualität zusammen. Kleine Effekte, Auswertung innerhalb der App-Gruppe.<br><span class="amp y">teilweise belegt</span> Henriksson et al. 2022, Sci Rep</p>
+      <p><b>Spielelemente:</b> In 16 randomisierten Studien bewegten sich Menschen mit spielerischen Apps etwas mehr (Hedges g = 0,42). Nach dem Ende der Programme wurde der Effekt deutlich kleiner, und viele Studien waren klein.<br><span class="amp y">teilweise belegt</span> Mazeas et al. 2022, J Med Internet Res</p>
+      <p><b>Gewohnheiten brauchen Zeit:</b> Bis eine Handlung automatisch lief, dauerte es im Mittel 66 Tage (Spanne 18 bis 254). Ein einzelner ausgelassener Tag schadete nicht. Darum reißt deine Kette erst nach zwei verpassten Tagen hintereinander.<br><span class="amp y">teilweise belegt</span> Lally et al. 2010, Eur J Soc Psychol (kleine Stichprobe)</p>
+      <p><b>Wenn-Dann-Pläne:</b> Konkrete Pläne nach dem Muster „Wenn X, dann Y“ helfen, Vorsätze umzusetzen (mittlerer Effekt, d = 0,65, 94 Studien).<br><span class="amp g">gut belegt</span> Gollwitzer &amp; Sheeran 2006</p>
+    </details>
+    <details class="karte-info">
+      <summary>Meine Daten</summary>
+      <p>Alles bleibt nur auf diesem Gerät. Damit nichts verloren geht, kannst du eine Sicherung speichern und später wieder einlesen.</p>
+      <p><label>Wie darf die App dich nennen? <input id="g-name" class="g-feld" placeholder="Vorname (freiwillig)" autocomplete="off"></label></p>
+      <button class="knopf-leise" id="g-export" type="button">Sicherung speichern</button>
+      <label class="knopf-leise g-import">Sicherung einlesen<input type="file" id="g-import" accept="application/json" hidden></label>
+    </details>
+  </section>
+</main>
+<div class="g-konfetti" id="g-konfetti" aria-hidden="true"></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
+<script src="assets/garten.js" defer></script>
+<script src="assets/anim.js" defer></script>
+</body>
+</html>

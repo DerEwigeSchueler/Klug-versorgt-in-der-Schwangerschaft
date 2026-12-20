@@ -1,0 +1,26 @@
+# Gut versorgt – Web-App zur Schwangerschafts-Broschüre
+
+Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere als Web-App (PWA):
+Ernährung & Mikrobiom, Bewegung & Schlaf, Nährstoffe & Medikamente und „Good to know“ (Mythen & Wissenschaft).
+Illustrationen: die „Kluglinge“ von Jasmin.
+
+## Funktionen
+- Startseite mit den vier Kapiteln und Volltextsuche über alle Kapitel
+- Kästen wie „Für Fachpersonen“, „Die Studien dahinter“ und Quellenabgleich klappen erst auf Antippen auf
+- Ausfüllfelder, Häkchen und Tracker speichern sich nur auf dem eigenen Gerät (localStorage)
+- „Mein Garten“: Bewegung und Teller notieren, Mini-Gewohnheiten abhaken, Wochenauswertung, Abzeichen; jeder Tag wird eine Pflanze
+- Sanft animierte Kluglinge (respektiert „Bewegung reduzieren“)
+- Offline nutzbar und auf dem Startbildschirm installierbar
+
+## Aufbau
+- `web/` – Startseite, Garten, Stylesheets und Skripte der App
+- `tools/build.py` – liest die fertigen Kapitel (HTML) aus dem Projektordner ein und baut `docs/`
+- `docs/` – fertige Seite, wird von GitHub Pages ausgeliefert (Einstellungen → Pages → Branch `main`, Ordner `/docs`)
+
+## Neu bauen
+```
+pip install beautifulsoup4 cairosvg pillow
+python3 tools/build.py /pfad/zum/projektordner
+```
+
+Hinweis: Die Broschüre ersetzt keine Beratung durch Hebamme oder Ärztin.

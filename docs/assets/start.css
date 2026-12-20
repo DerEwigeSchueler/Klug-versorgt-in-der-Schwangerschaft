@@ -1,0 +1,62 @@
+:root{--ink:#3f3a47;--braun:#5b3d38;--terra:#c47a5e;--papier:#fdf6ec;--karte:#fffaf3;--linie:#ead9c8;--leise:#8a7268}
+*{box-sizing:border-box}
+html{background:var(--papier);-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 Poppins,system-ui,sans-serif;color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Lora,serif;color:var(--braun);line-height:1.2;margin:0}
+.start{max-width:640px;margin:0 auto;padding:12px 18px 48px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.held{text-align:center;position:relative;padding-top:6px}
+.held::before{content:"";position:absolute;inset:8px -6px auto;height:210px;border-radius:48% 52% 44% 56%/56% 46% 54% 44%;background:#f8d2b6;opacity:.55;z-index:-1}
+.held-bild{width:min(340px,92%);height:auto;display:block;margin:0 auto}
+.kicker{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--terra);margin:8px 0 2px}
+h1{font-size:38px}
+.lead{margin:8px auto 0;max-width:30em;color:#5a5260}
+.suche{margin:26px 0 8px;scroll-margin-top:12px}
+.suchfeld{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linie);border-radius:999px;padding:4px 16px;box-shadow:0 2px 10px #5b3d3812}
+.suchfeld:focus-within{border-color:var(--terra)}
+.suchfeld svg{width:22px;height:22px;fill:none;stroke:var(--terra);stroke-width:2.2;stroke-linecap:round;flex:none}
+.suchfeld input{border:0;outline:0;background:none;font:inherit;width:100%;padding:10px 0;color:var(--ink)}
+.vorschlaege{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.vorschlaege button{font:inherit;font-size:13px;border:1px solid var(--linie);background:var(--karte);color:var(--braun);border-radius:999px;padding:4px 12px;cursor:pointer}
+.treffer-info{font-size:13px;color:var(--leise);margin:12px 4px 4px}
+.treffer{list-style:none;margin:0;padding:0}
+.treffer li a{display:block;text-decoration:none;color:inherit;background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:12px 14px;margin:8px 0}
+.treffer li a:active{background:#fbeee0}
+.treffer .tk{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.treffer .tt{font-family:Lora,serif;font-weight:700;color:var(--braun);font-size:17px;margin:2px 0 4px}
+.treffer .ts{font-size:14px;color:#5a5260}
+mark{background:#f6dc94;color:inherit;border-radius:3px;padding:0 2px}
+.abschnitt{font-size:22px;margin:30px 4px 12px}
+.kachel{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:12px 16px 12px 10px;margin:0 0 12px;box-shadow:0 2px 12px #5b3d3810;transition:transform .12s}
+.kachel:active{transform:scale(.985)}
+.kachel-bild{flex:0 0 118px;height:104px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kachel-bild svg{width:112%;height:auto;margin-top:6px}
+.kachel h2{font-size:20px}
+.kachel p{margin:2px 0 6px;font-size:14px;color:#5a5260}
+.kachel-zahl{font-size:12px;font-weight:600;color:var(--terra)}
+.info{margin-top:28px}
+.karte-info{background:var(--karte);border:1px solid var(--linie);border-radius:16px;padding:0 16px;margin:0 0 10px}
+.karte-info summary{cursor:pointer;font-family:Lora,serif;font-weight:700;color:var(--braun);padding:14px 0;list-style:none;display:flex;justify-content:space-between}
+.karte-info summary::after{content:"+";color:var(--terra);font-family:Poppins;font-size:20px;line-height:1}
+.karte-info[open] summary::after{content:"–"}
+.karte-info ul{padding-left:18px;margin:0 0 14px}.karte-info li{margin:6px 0}
+.karte-info p{margin:0 0 10px}
+.amp{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;margin-right:6px}
+.amp.g{background:#cfe8d6;color:#2f6b45}.amp.y{background:#f8e3a8;color:#7a5a10}.amp.o{background:#e7e1dc;color:#6b605a}
+.knopf-leise{font:inherit;font-size:14px;background:none;border:1px solid var(--terra);color:var(--terra);border-radius:999px;padding:6px 14px;margin:0 0 14px;cursor:pointer}
+.hinweis{font-size:13px;color:var(--leise);text-align:center;margin:22px 8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.garten-karte{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin:26px 0 0;padding:14px 16px 14px 12px;border-radius:22px;background:linear-gradient(135deg,#e6f3ea,#fdf1e4);border:1.5px solid #3f3a47;box-shadow:4px 4px 0 #a9d8bf}
+.garten-karte:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #a9d8bf}
+.garten-bild{flex:0 0 110px}.garten-bild svg{width:100%;height:auto;display:block}
+.garten-karte .kicker{margin:0}.garten-karte h2{font-size:22px}
+.garten-karte p{margin:2px 0 6px;font-size:14px;color:#5a5260}
+.garten-los{font-weight:600;color:var(--terra);font-size:14px}
+/* Sanfte Kluglinge-Animationen: einmal "Hallo" beim Erscheinen, dann ruhiges Atmen */
+svg.k-anim .k-fig{transform-box:fill-box;transform-origin:50% 100%}
+svg.k-anim.k-sicht .k-fig{animation:k-hallo .9s cubic-bezier(.3,1.6,.5,1) both,k-atmen 5.5s ease-in-out .9s infinite;animation-delay:calc(var(--i,0)*.14s),calc(.9s + var(--i,0)*.7s)}
+svg.k-anim.k-tipp .k-fig{animation:k-huepf .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*.08s)}
+@keyframes k-hallo{0%{transform:translateY(10px) scale(.92);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes k-atmen{0%,100%{transform:none}50%{transform:scaleY(1.025) translateY(-.5px)}}
+@keyframes k-huepf{0%,100%{transform:none}35%{transform:translateY(-9px) scaleY(1.04)}65%{transform:scaleY(.95)}}
+@media (prefers-reduced-motion:reduce){svg.k-anim .k-fig{animation:none!important}}
