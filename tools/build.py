@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Web-App „Gut versorgt“ aus den fertigen Broschüren-Kapiteln.
+"""Baut die Web-App „Klug versorgt“ aus den fertigen Broschüren-Kapiteln.
 
 Aufruf:  python3 tools/build.py [QUELLORDNER]
 QUELLORDNER ist der Projektordner mit den Kapiteln (Standard: /mnt/project-files).
@@ -22,7 +22,7 @@ KAPITEL = [
     {
         "slug": "ernaehrung",
         "titel": "Ernährung & Mikrobiom",
-        "unter": "Gut versorgt – für euch beide",
+        "unter": "Klug versorgt – für euch beide",
         "datei": "broschuere/kapitel-ernaehrung-mikrobiom/ernaehrung-mikrobiom.html",
         "bild": "e02-tellermodell",
         "farbe": "#bcdcc6",
@@ -136,7 +136,7 @@ def baue_kapitel(k, index):
     if not head.find("meta", attrs={"name": "viewport"}):
         head.append(BeautifulSoup('<meta name="viewport" content="width=device-width, initial-scale=1">', "html.parser"))
     if soup.title:
-        soup.title.string = f'{k["titel"]} · Gut versorgt'
+        soup.title.string = f'{k["titel"]} · Klug versorgt'
 
     body = soup.body
     body["data-kapitel"] = k["slug"]

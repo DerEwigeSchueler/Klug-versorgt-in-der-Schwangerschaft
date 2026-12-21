@@ -360,7 +360,7 @@
     const alle = {}; Object.keys(localStorage).filter(k => k.startsWith("gv:")).forEach(k => alle[k] = localStorage.getItem(k));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(alle)], {type: "application/json"}));
-    a.download = `gut-versorgt-sicherung-${heute}.json`; a.click();
+    a.download = `klug-versorgt-sicherung-${heute}.json`; a.click();
   };
   $("g-import").onchange = e => {
     const f = e.target.files[0]; if (!f) return;

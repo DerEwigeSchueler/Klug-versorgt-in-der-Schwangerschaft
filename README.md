@@ -1,4 +1,4 @@
-# Gut versorgt – Web-App zur Schwangerschafts-Broschüre
+# Klug versorgt – Web-App zur Schwangerschafts-Broschüre
 
 Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere als Web-App (PWA):
 Ernährung & Mikrobiom, Bewegung & Schlaf, Nährstoffe & Medikamente und „Good to know“ (Mythen & Wissenschaft).

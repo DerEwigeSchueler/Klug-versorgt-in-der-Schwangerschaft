@@ -1,5 +1,5 @@
 // Offline-Modus: alle Seiten werden beim ersten Besuch gespeichert.
-const CACHE = "gut-versorgt-{{VERSION}}";
+const CACHE = "klug-versorgt-{{VERSION}}";
 const DATEIEN = {{DATEIEN}};
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
