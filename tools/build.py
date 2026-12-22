@@ -14,7 +14,9 @@ import sys
 from bs4 import BeautifulSoup, Comment
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+MIT_ENTWUERFEN = "--mit-entwuerfen" in sys.argv   # Kapitel, die Jasmin noch nicht freigegeben hat
+SRC = pathlib.Path(ARGS[0] if ARGS else "/mnt/project-files")
 OUT = ROOT / "docs"
 WEB = ROOT / "web"
 
@@ -55,7 +57,19 @@ KAPITEL = [
         "farbe": "#f3c0c9",
         "zoom": True,
     },
+    {
+        "slug": "krankheiten",
+        "titel": "Übelkeit & Krankheiten",
+        "unter": "Wenn es dir nicht gut geht",
+        "datei": "broschuere/kapitel-schwangerschaftskrankheiten/index.html",
+        "bild": "k01-wegweiser",
+        "farbe": "#d7ccef",
+        "zoom": "selbst",       # das Kapitel zoomt selbst (body{zoom:1.22}); App-Leiste gleicht nur aus
+        "entwurf": True,        # erst nach Jasmins Freigabe live
+        "schnell": ("s2", "🧭 Wegweiser: Wann rufe ich an?"),
+    },
 ]
+KAPITEL = [k for k in KAPITEL if MIT_ENTWUERFEN or not k.get("entwurf")]
 
 # Kästen, die in der App zugeklappt erscheinen ("antippen für mehr")
 EINKLAPPEN = [
@@ -142,6 +156,8 @@ def baue_kapitel(k, index):
     body["data-kapitel"] = k["slug"]
     if k["zoom"]:
         soup.html["class"] = soup.html.get("class", []) + ["k-zoom"]
+    if k["zoom"] == "selbst":
+        soup.html["style"] = "--kz:1.22"
 
     inhalt = []
     for i, sec in enumerate(seiten(body), 1):
@@ -254,6 +270,8 @@ def baue_start():
     html = vorlage.replace("{{KACHELN}}", "".join(kacheln))
     html = html.replace("{{HELD}}", svg_inline("s01-familie-erwartet", "held-bild"))
     html = html.replace("{{GARTEN}}", svg_inline("e06-darmgarten"))
+    schnell = "".join(f'<a class="schnell" href="kapitel/{k["slug"]}.html#{k["schnell"][0]}">{k["schnell"][1]}</a>' for k in KAPITEL if k.get("schnell"))
+    html = html.replace("{{SCHNELL}}", schnell)
     html = html.replace("{{TOUR}}", tour_html(0))
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)

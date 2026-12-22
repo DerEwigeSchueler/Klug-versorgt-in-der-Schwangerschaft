@@ -1,7 +1,7 @@
 # Klug versorgt – Web-App zur Schwangerschafts-Broschüre
 
 Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere als Web-App (PWA):
-Ernährung & Mikrobiom, Bewegung & Schlaf, Nährstoffe & Medikamente und „Good to know“ (Mythen & Wissenschaft).
+Ernährung & Mikrobiom, Bewegung & Schlaf, Nährstoffe & Medikamente und „Good to know“ (Mythen & Wissenschaft); Sonderkapitel „Übelkeit & Krankheiten“ in Arbeit (nur mit `--mit-entwuerfen`).
 Illustrationen: die „Kluglinge“ von Jasmin.
 
 ## Funktionen
