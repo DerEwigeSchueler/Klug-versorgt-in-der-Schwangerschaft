@@ -63,37 +63,39 @@ svg.k-anim.k-tipp .k-fig{animation:k-huepf .7s cubic-bezier(.3,1.6,.5,1) both;an
 .unter{font:italic 500 19px/1.35 Lora,serif;color:#a35c78;margin:4px 0 0}
 .karte-info.warn{border-color:#e7a3a3;background:#fff5f3}.karte-info.warn ol{padding-left:22px;margin:0 0 10px}.karte-info.warn li{margin:3px 0}
 .schnell{display:block;text-align:center;font-weight:600;color:#fff;background:#a35c78;border-radius:999px;padding:10px 14px;margin:4px 0 14px;text-decoration:none}
-/* ---- Titelbild ---- */
+/* ---- Titelbild: gerade Finelines mit Blüten ---- */
 .held{padding-top:4px;isolation:isolate}
-.held::before{inset:14px 4px auto;height:196px;opacity:.5}
-.held::after{content:"";position:absolute;left:8%;right:8%;top:22px;height:184px;border-radius:52% 48% 50% 50%/50% 54% 46% 50%;border:1.6px dashed #e2b39a;z-index:-1;opacity:.8}
-.held-deko{position:absolute;left:-18px;right:-18px;top:0;width:calc(100% + 36px);height:250px;z-index:-1;overflow:visible}
-.hd-linie{fill:none;stroke:#3f3a47;stroke-width:1.4;stroke-linecap:round;opacity:.55;stroke-dasharray:520;stroke-dashoffset:520;animation:hd-zeichnen 2.4s ease-out .2s forwards}
-.hd-linie.l2{stroke:#c47a5e;animation-delay:.6s}
-.hd-punkte{fill:none;stroke:#a35c78;stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 7;opacity:.6}
-.hd-funkel path{fill:#f6c453;stroke:#3f3a47;stroke-width:1.2;stroke-linejoin:round}
-.hd-funkel{transform-box:fill-box;transform-origin:center;animation:hd-funkeln 3.2s ease-in-out infinite}
-.hd-funkel.f2{animation-delay:1.1s}.hd-funkel.f3{animation-delay:2.1s}
-.hd-herz path{fill:#f3a9bd;stroke:#3f3a47;stroke-width:1.1;stroke-linejoin:round}
-.hd-herz{animation:hd-schweben 4.6s ease-in-out infinite}.hd-herz.h2{animation-delay:1.6s}
-.hd-blatt path{fill:#a9d8bf;stroke:#3f3a47;stroke-width:1.2;stroke-linejoin:round}.hd-blatt .ader{fill:none;stroke-width:.9}
-.hd-blatt{transform-box:fill-box;transform-origin:0 50%;animation:hd-wiegen 5s ease-in-out infinite}.hd-blatt.b2{animation-delay:2s}
+.held::before{inset:10px 30px auto;height:186px;opacity:.42}
+.held-deko{position:absolute;left:50%;top:0;width:min(100%,390px);transform:translateX(-50%);height:auto;z-index:-1;overflow:visible}
+.held-deko path,.held-deko circle,.held-deko ellipse{fill:none;stroke:#5b3d38;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+.hd-linie{stroke-dasharray:120;stroke-dashoffset:120;animation:hd-zeichnen 1.6s ease-out .3s forwards}
+.held-deko .hd-punkt{fill:#5b3d38;stroke:none}
+.hd-zweig{opacity:0;animation:hd-ein 1.2s ease-out 1s forwards}
+.held-deko .hd-bluete path{fill:#f8d2b6}.held-deko .hd-bluete circle{fill:#e0a24a}
+.held-deko .hd-knospe ellipse{fill:#f3c0c9}
+.hd-bluete{transform-box:fill-box;transform-origin:center;animation:hd-wiegen 6s ease-in-out 2.2s infinite}
+.held-deko .hd-funkel path{fill:none;stroke:#c47a5e;stroke-width:.9}
+.hd-funkel{transform-box:fill-box;transform-origin:center;animation:hd-funkeln 3.6s ease-in-out infinite}.hd-funkel.f2{animation-delay:1.6s}
 @keyframes hd-zeichnen{to{stroke-dashoffset:0}}
-@keyframes hd-funkeln{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(25deg);opacity:.55}}
-@keyframes hd-schweben{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes hd-wiegen{0%,100%{rotate:0deg}50%{rotate:8deg}}
-.titel{position:relative;display:inline-block;font-size:42px;line-height:1.05;margin:6px 0 0;letter-spacing:-.01em;padding-bottom:12px}
-.t-klug{font-style:italic;color:var(--terra);font-weight:700;position:relative}
-.t-klug::before{content:"";position:absolute;left:-6px;right:-4px;bottom:4px;height:13px;background:#f8d2b6;border-radius:8px 14px 6px 12px;z-index:-1;transform:rotate(-2deg)}
-.t-vers{color:var(--braun);font-weight:700}
-.t-strich{position:absolute;left:0;right:0;bottom:-4px;width:100%;height:18px;overflow:visible}
-.t-strich path{fill:none;stroke:#3f3a47;stroke-width:2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:hd-zeichnen 1.4s ease-out .5s forwards}
-.t-strich .t-spross{stroke:#5f9e78;stroke-width:1.8;stroke-dasharray:30;stroke-dashoffset:30;animation-delay:1.7s;animation-duration:.8s}
-.unter{margin-top:8px}
-.u-deko{font-style:normal;color:#c47a5e;font-size:15px;display:inline-block;transform:translateY(-1px)}.u-r{transform:scaleX(-1) translateY(-1px)}
+@keyframes hd-ein{to{opacity:1}}
+@keyframes hd-funkeln{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.6) rotate(20deg);opacity:.4}}
+@keyframes hd-wiegen{0%,100%{rotate:0deg}50%{rotate:12deg}}
+.titel{font-size:42px;line-height:1.05;margin:6px 0 0;letter-spacing:.005em;font-weight:600}
+.t-klug{font-style:italic;color:var(--terra)}
+.t-vers{color:var(--braun)}
+.t-zier{display:block;width:230px;height:22px;margin:6px auto 2px;overflow:visible}
+.t-zier path,.t-zier circle{fill:none;stroke:#5b3d38;stroke-width:.8;stroke-linecap:round}
+.t-zier>circle{fill:#5b3d38;stroke:none}
+.tz-linie{stroke-dasharray:94;stroke-dashoffset:94;animation:hd-zeichnen 1.3s ease-out .5s forwards}
+.t-zier .tz-blatt{fill:#cfe6d6}
+.t-zier .tz-bluete path{fill:#f3c0c9}.t-zier .tz-bluete circle{fill:#e0a24a;stroke:#5b3d38}
+.tz-bluete,.tz-blatt{transform-box:fill-box;transform-origin:center}
+.tz-bluete{animation:tz-auf .8s cubic-bezier(.3,1.6,.5,1) 1.4s both}
+@keyframes tz-auf{from{transform:scale(0) rotate(-60deg)}}
+.unter{margin-top:4px;font-size:17.5px;text-wrap:balance}
 svg.k-anim .k-auge{transform-box:fill-box;transform-origin:center;animation:k-blinzeln 6.5s infinite;animation-delay:calc(2s + var(--i,0)*1.3s)}
 @keyframes k-blinzeln{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}
-@media (prefers-reduced-motion:reduce){.hd-linie,.t-strich path{animation:none;stroke-dashoffset:0}.hd-funkel,.hd-herz,.hd-blatt,svg.k-anim .k-auge{animation:none}}
+@media (prefers-reduced-motion:reduce){.hd-linie,.tz-linie{animation:none;stroke-dashoffset:0}.hd-zweig{animation:none;opacity:1}.hd-funkel,.hd-bluete,.tz-bluete,svg.k-anim .k-auge{animation:none}}
 /* ---- Wie geht es dir heute? ---- */
 .heute{margin:22px 0 0}
 .h-chips{display:flex;flex-wrap:wrap;gap:8px}
