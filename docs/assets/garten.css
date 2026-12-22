@@ -153,3 +153,6 @@ details.app-mehr p{font-size:14px}
 .w-fuss .g-haupt{flex:1}
 .w-fuss .knopf-leise{margin:0}
 .w-raus{display:block;margin:22px auto 0;border:0;background:none;color:#a08a80;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.g-bild .kl{width:auto;height:88%}
+.kl-ecke{float:right;width:46px;margin:-6px -4px 0 6px}
+.kl-ecke .kl{width:100%;height:auto;display:block}

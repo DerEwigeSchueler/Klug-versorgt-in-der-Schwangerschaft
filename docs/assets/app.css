@@ -82,3 +82,8 @@
   @keyframes k-aufklappen{from{opacity:0;transform:translateY(-4px)}}
 }
 @media (prefers-reduced-motion:reduce){svg.k-anim .k-auge,details.app-mehr[open]>summary~*{animation:none!important}html.k-js .k-rein{opacity:1!important;transform:none!important;transition:none!important}}
+@media screen{
+  .app-kl-lesen{width:170px;margin:0 auto 4px}
+  .app-kl-lesen svg,.app-kl-winken svg{width:100%;height:auto;display:block}
+  .app-kl-winken{width:150px;margin:0 auto 2px}
+}

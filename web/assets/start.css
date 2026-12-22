@@ -118,3 +118,12 @@ svg.k-anim .k-auge{transform-box:fill-box;transform-origin:center;animation:k-bl
 .mm-kachel b{font-family:Lora,serif;color:var(--braun);font-size:15.5px;line-height:1.2}
 .mm-kachel small{font-size:12.5px;color:#5a5260;line-height:1.35}
 @media (max-width:520px){.mm-reihe{grid-template-columns:1fr}.mm-kachel{flex-direction:row;align-items:center;gap:10px}.mm-kachel small{display:block}.mm-icon{flex:0 0 42px;margin:0}}
+/* ---- Kluglinge als kleine Begleiter ---- */
+.kl{display:block;height:auto;overflow:visible}
+.mit-kl{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:.8px solid #5b3d38;padding-bottom:0}
+.kl-kopf{width:40px;flex:0 0 40px;margin-bottom:-2px}
+.mm-icon{width:56px;height:56px;padding:2px;overflow:hidden}
+.mm-icon .kl{width:100%;height:100%;margin:auto}
+.kl-trenner{width:min(200px,60%);margin:30px auto -14px}
+.kl-ende{width:84px;margin:24px auto -6px;opacity:.9}
+@media (max-width:520px){.mm-icon{flex:0 0 56px}}

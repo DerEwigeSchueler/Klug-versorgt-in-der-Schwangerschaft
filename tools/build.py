@@ -200,12 +200,13 @@ def baue_kapitel(k, index):
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></a>
 </header>
 <nav class="app-inhalt" id="app-inhalt" hidden>
+  <div class="app-kl-lesen">{kl("07-sitzen-lesen", "kl")}</div>
   <h2>Inhalt</h2>
   <ol>{"".join(f'<li><a href="#{e["id"]}">{e["t"]}</a></li>' for e in inhalt)}</ol>
 </nav>''', "html.parser")
     body.insert(0, leiste)
     body.append(BeautifulSoup(
-        '<footer class="app-fuss"><a href="../index.html">← Zurück zu allen Kapiteln</a></footer>'
+        f'<footer class="app-fuss"><div class="app-kl-winken">{kl("04-einarmig-winken", "kl")}</div><a href="../index.html">← Zurück zu allen Kapiteln</a></footer>'
         '<script src="../assets/app.js" defer></script><script src="../assets/anim.js" defer></script>'
         '<script src="../assets/kurzinfo.js" defer></script><script src="../assets/fragen.js" defer></script>', "html.parser"))
 
@@ -335,6 +336,25 @@ def eindeutige_ids(soup):
             st.string = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{neu.get(m.group(1), m.group(1))})", st.string or "")
 
 
+# Sichtbarer Bereich je Pose (gemessen), damit kleine Begleiter nicht im Leerraum verschwinden
+KL_BOX = {"04-einarmig-winken": [10, 26, 290, 160], "07-sitzen-lesen": [10, 97, 290, 182], "14-sitzen-winken": [8, 35, 252, 150],
+          "20-aha": [82, 22, 178, 230], "21-gruebeln": [50, 26, 219, 225], "22-jubeln": [35, 39, 229, 236],
+          "24-meditieren": [46, 36, 214, 202], "25-herz": [50, 48, 199, 223], "27-lupe": [20, 112, 280, 235],
+          "29-schreiben": [20, 85, 260, 216], "30-ziel": [25, 25, 271, 228]}
+
+
+def kl(name, cls="kl"):
+    """Kluglinge-Begleiter (Kiki, Zacki, Bogi, Tropfi) aus web/kluglinge/."""
+    t = (WEB / "kluglinge" / f"kluglinge-{name}.svg").read_text(encoding="utf-8")
+    t = re.sub(r"<\?xml[^>]*\?>", "", t)
+    t = re.sub(r"<title>.*?</title>", "", t, flags=re.S)
+    t = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r"\1", t, count=1)
+    if name in KL_BOX:
+        x1, y1, x2, y2 = KL_BOX[name]
+        t = re.sub(r'viewBox="[^"]*"', f'viewBox="{x1 - 6} {y1 - 6} {x2 - x1 + 12} {y2 - y1 + 12}"', t, count=1)
+    return t.replace("<svg", f'<svg class="{cls}" aria-hidden="true"', 1)
+
+
 def animiere(soup):
     eindeutige_ids(soup)
     """Figuren-Gruppen in Kluglinge-SVGs für sanfte Animationen markieren."""
@@ -380,6 +400,7 @@ DATEN = {}
 def seite_mit_svgs(name):
     html = (WEB / name).read_text(encoding="utf-8")
     html = re.sub(r"\{\{SVG:([\w-]+)\}\}", lambda m: svg_inline(m.group(1)), html)
+    html = re.sub(r"\{\{KL:([\w-]+)(?::([\w-]+))?\}\}", lambda m: kl(m.group(1), "kl " + (m.group(2) or "")), html)
     from tour import GARTEN_START
     html = html.replace("{{TOUR}}", tour_html(GARTEN_START))
     for k, v in DATEN.items():
@@ -436,6 +457,7 @@ def baue_start():
     html = html.replace("{{SCHNELL}}", schnell)
     html = html.replace("{{TOUR}}", tour_html(0))
     html = html.replace("{{HEUTE}}", heute_html())
+    html = re.sub(r"\{\{KL:([\w-]+)(?::([\w-]+))?\}\}", lambda m: kl(m.group(1), "kl " + (m.group(2) or "")), html)
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)
     (OUT / "index.html").write_text(str(soup), encoding="utf-8")
