@@ -70,3 +70,15 @@
 @media print{.app-leiste,.app-inhalt,.app-fuss,.app-gespeichert{display:none!important}details.app-mehr > summary{display:none}}
 
 @media (prefers-reduced-motion:reduce){svg.k-anim .k-fig{animation:none!important}}
+/* Kleine Animationen in den Kapiteln: Blinzeln, sanftes Einblenden, Ampeln */
+@media screen{
+  svg.k-anim .k-auge{transform-box:fill-box;transform-origin:center;animation:k-blinzeln 6.5s infinite;animation-delay:calc(2s + var(--i,0)*1.3s)}
+  @keyframes k-blinzeln{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}
+  html.k-js .k-rein{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.9,.3,1)}
+  html.k-js .k-rein.k-da{opacity:1;transform:none}
+  html.k-js .amp.k-rein,html.k-js .ampel.k-rein{transform:scale(.6)}
+  html.k-js .amp.k-rein.k-da,html.k-js .ampel.k-rein.k-da{transform:none;transition-timing-function:cubic-bezier(.3,1.7,.5,1)}
+  details.app-mehr[open]>summary~*{animation:k-aufklappen .35s ease-out}
+  @keyframes k-aufklappen{from{opacity:0;transform:translateY(-4px)}}
+}
+@media (prefers-reduced-motion:reduce){svg.k-anim .k-auge,details.app-mehr[open]>summary~*{animation:none!important}html.k-js .k-rein{opacity:1!important;transform:none!important;transition:none!important}}

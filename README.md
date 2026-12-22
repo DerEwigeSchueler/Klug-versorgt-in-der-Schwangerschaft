@@ -5,7 +5,8 @@ Ernährung & Mikrobiom, Bewegung & Schlaf, Nährstoffe & Medikamente und „Good
 Illustrationen: die „Kluglinge“ von Jasmin.
 
 ## Funktionen
-- Startseite mit den vier Kapiteln und Volltextsuche über alle Kapitel
+- Startseite mit den fünf Kapiteln, Volltextsuche, „Wie geht es dir heute?“ und Mitmach-Seiten (Teller-Baukasten, Mythen-Quiz, Meine Fragen)
+- Querverweise: Fachbegriffe (tools/begriffe.py) sind in allen Kapiteln antippbar, mit Kurzinfo und Sprung ins passende Kapitel
 - Kästen wie „Für Fachpersonen“, „Die Studien dahinter“ und Quellenabgleich klappen erst auf Antippen auf
 - Ausfüllfelder, Häkchen und Tracker speichern sich nur auf dem eigenen Gerät (localStorage)
 - „Mein Garten“: Bewegung und Teller notieren, Wochenauswertung, Wochenrückblick, Abzeichen; jeder Tag wird eine Pflanze, Pause-Tage reißen nichts

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klug versorgt · Wissen, das trägt. Gewohnheiten, die wachsen.</title>
-<meta name="claude:search" content="Web-App zu einer illustrierten Broschüre für Schwangere mit vier Kapiteln zu Ernährung und Mikrobiom, Bewegung und Schlaf, Nährstoffen und Medikamenten sowie Mythen und Wissenschaft. Man sucht im Volltext, klappt Studien und Hintergründe per Antippen auf, füllt Felder aus und führt im Bereich Mein Garten ein spielerisches Bewegungs- und Teller-Tagebuch mit Abzeichen. Warme Pastellfarben mit handgezeichneten Formfiguren, ähnlich einer Gesundheits- und Gewohnheits-App.">
-<meta name="description" content="Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere: Ernährung, Mikrobiom, Bewegung, Schlaf, Nährstoffe, Medikamente und Mythen.">
+<meta name="claude:search" content="Web-App zu einer illustrierten Broschüre für Schwangere mit fünf Kapiteln zu Ernährung und Mikrobiom, Bewegung und Schlaf, Nährstoffen und Medikamenten, Übelkeit und Schwangerschaftskrankheiten sowie Mythen und Wissenschaft, dazu Teller-Baukasten, Mythen-Quiz und eine Fragenliste für die Vorsorge. Man sucht im Volltext, klappt Studien und Hintergründe per Antippen auf, füllt Felder aus und führt im Bereich Mein Garten ein spielerisches Bewegungs- und Teller-Tagebuch mit Abzeichen. Warme Pastellfarben mit handgezeichneten Formfiguren, ähnlich einer Gesundheits- und Gewohnheits-App.">
+<meta name="description" content="Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere: Ernährung, Mikrobiom, Bewegung, Schlaf, Nährstoffe, Medikamente, Beschwerden und Mythen.">
 <meta name="theme-color" content="#fdf6ec">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -18,11 +18,29 @@
 <body>
 <main class="start">
   <section class="held">
+    <svg class="held-deko" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="hd-linie l1" d="M-10 64 C40 30 90 92 150 58 S260 20 370 52" />
+      <path class="hd-linie l2" d="M-10 214 C50 184 110 236 180 206 S290 176 370 200" />
+      <path class="hd-punkte" d="M24 150 C30 110 54 92 70 84" />
+      <path class="hd-punkte" d="M336 140 C330 104 306 88 290 82" />
+      <g class="hd-funkel f1" transform="translate(38 36)"><path d="M0-8 Q1-1 8 0 Q1 1 0 8 Q-1 1-8 0 Q-1-1 0-8Z"/></g>
+      <g class="hd-funkel f2" transform="translate(326 30) scale(.7)"><path d="M0-8 Q1-1 8 0 Q1 1 0 8 Q-1 1-8 0 Q-1-1 0-8Z"/></g>
+      <g class="hd-funkel f3" transform="translate(312 172) scale(.55)"><path d="M0-8 Q1-1 8 0 Q1 1 0 8 Q-1 1-8 0 Q-1-1 0-8Z"/></g>
+      <g class="hd-herz h1" transform="translate(56 120)"><path d="M0 4 C-7-1-6-8-2-8 C0-8 0-6 0-5 C0-6 0-8 2-8 C6-8 7-1 0 4Z"/></g>
+      <g class="hd-herz h2" transform="translate(300 116) scale(.8)"><path d="M0 4 C-7-1-6-8-2-8 C0-8 0-6 0-5 C0-6 0-8 2-8 C6-8 7-1 0 4Z"/></g>
+      <g class="hd-blatt b1" transform="translate(14 150) rotate(-40)"><path d="M0 0 C4-8 14-8 18 0 C14 6 4 6 0 0Z"/><path class="ader" d="M0 0 L16 0"/></g>
+      <g class="hd-blatt b2" transform="translate(350 160) rotate(215)"><path d="M0 0 C4-8 14-8 18 0 C14 6 4 6 0 0Z"/><path class="ader" d="M0 0 L16 0"/></g>
+    </svg>
     {{HELD}}
-    <p class="kicker">Deine Broschüre</p>
-    <h1>Klug versorgt</h1>
-    <p class="unter">Wissen, das trägt. Gewohnheiten, die wachsen.</p>
-    <p class="lead">Ernährung, Bewegung, Schlaf, Nährstoffe und die großen Mythen der Schwangerschaft, so erklärt, wie die Forschung sie heute sieht.</p>
+    <h1 class="titel"><span class="t-klug">Klug</span> <span class="t-vers">versorgt</span>
+      <svg class="t-strich" viewBox="0 0 220 18" aria-hidden="true"><path d="M4 11 C40 3 70 15 110 8 S180 2 216 9"/><path class="t-spross" d="M200 9 C200 4 202 1 206 0 M201 6 C198 4 195 4 193 5"/></svg></h1>
+    <p class="unter"><span class="u-deko">❦</span> Wissen, das trägt. Gewohnheiten, die wachsen. <span class="u-deko u-r">❦</span></p>
+    <p class="lead">Ernährung, Bewegung, Schlaf, Nährstoffe, Beschwerden und die großen Mythen der Schwangerschaft, so erklärt, wie die Forschung sie heute sieht.</p>
+  </section>
+
+  <section class="heute" aria-labelledby="heute-h">
+    <h2 class="abschnitt" id="heute-h">Wie geht es dir heute?</h2>
+    {{HEUTE}}
   </section>
 
   <section class="suche" id="suche" aria-label="Suche">
@@ -44,6 +62,15 @@
     <p>Bewegung und Essen notieren, Mini-Gewohnheiten abhaken und zusehen, wie dein Garten wächst.</p>
     <span class="garten-los" id="garten-stand">Los geht's →</span></div>
   </a>
+
+  <section class="mitmachen" aria-labelledby="mm-h">
+    <h2 class="abschnitt" id="mm-h">Mitmachen</h2>
+    <div class="mm-reihe">
+      <a class="mm-kachel" href="teller.html" style="--tint:#bcdcc6"><span class="mm-icon">🍽️</span><b>Teller-Baukasten</b><small>Wie blutzuckerfreundlich ist mein Teller?</small></a>
+      <a class="mm-kachel" href="quiz.html" style="--tint:#f3c0c9"><span class="mm-icon">🕵️‍♀️</span><b>Mythen-Quiz</b><small>Stimmt das oder ist es ein Mythos?</small></a>
+      <a class="mm-kachel" href="fragen.html" style="--tint:#f6dc94"><span class="mm-icon">❓</span><b>Meine Fragen</b><small id="mm-fragen">Für die nächste Vorsorge sammeln</small></a>
+    </div>
+  </section>
 
   <section class="kapitel" id="kapitel" aria-label="Kapitel">
     <h2 class="abschnitt">Die Kapitel</h2>

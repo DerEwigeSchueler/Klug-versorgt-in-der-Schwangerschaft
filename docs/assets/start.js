@@ -55,5 +55,23 @@
     else { b.dataset.sicher = "1"; b.textContent = "Wirklich löschen? Nochmal antippen"; }
   });
 
+  // Wie geht es dir heute? (für heute gemerkt)
+  const heuteKey = "gv:befinden", tag = new Date().toISOString().slice(0, 10);
+  const waehle = (bid, merken) => {
+    document.querySelectorAll(".h-chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.b === bid)));
+    document.querySelectorAll(".h-tipps").forEach(t => t.hidden = t.dataset.b !== bid);
+    if (merken) try { bid ? localStorage.setItem(heuteKey, JSON.stringify({tag, b: bid})) : localStorage.removeItem(heuteKey); } catch {}
+  };
+  document.querySelectorAll(".h-chip").forEach(c => c.addEventListener("click", () =>
+    waehle(c.getAttribute("aria-pressed") === "true" ? null : c.dataset.b, true)));
+  try { const h = JSON.parse(localStorage.getItem(heuteKey) || "null"); if (h && h.tag === tag) waehle(h.b, false); } catch {}
+
+  // Meine Fragen: Anzahl offener Fragen
+  try {
+    const offen = JSON.parse(localStorage.getItem("gv:fragen") || "[]").filter(f => !f.x).length;
+    const el = document.getElementById("mm-fragen");
+    if (el && offen) el.textContent = offen === 1 ? "1 offene Frage" : `${offen} offene Fragen`;
+  } catch {}
+
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");
 })();

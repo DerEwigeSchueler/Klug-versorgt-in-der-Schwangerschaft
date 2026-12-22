@@ -6,17 +6,21 @@ FOLIEN = [
      "<p class=\"t-unter\">Wissen, das trägt. Gewohnheiten, die wachsen.</p>"
      "<p>Schön, dass du da bist! Diese App begleitet dich durch die Schwangerschaft: mit Wissen, das auf Studien beruht, und mit kleinen Gewohnheiten, die in deinen Alltag passen.</p>"
      "<p>In ein paar Schritten zeigen wir dir, wie alles funktioniert.</p>", ""),
-    ("e05-hebamme-hoerrohr", "#bcdcc6", "Vier Kapitel",
-     "<p><b>Ernährung &amp; Mikrobiom</b>, <b>Bewegung &amp; Schlaf</b>, <b>Nährstoffe &amp; Medikamente</b> und <b>Good to know</b> mit den großen Mythen.</p>"
+    ("e05-hebamme-hoerrohr", "#bcdcc6", "Fünf Kapitel",
+     "<p><b>Ernährung &amp; Mikrobiom</b>, <b>Bewegung &amp; Schlaf</b>, <b>Nährstoffe &amp; Medikamente</b>, <b>Good to know</b> mit den großen Mythen und <b>Auf deinen Körper hören</b> zu Beschwerden wie Übelkeit, mit dem Wegweiser „Wann rufe ich an?“.</p>"
      "<p>Tipp auf ein Kapitel, um es zu lesen. Oben rechts öffnet <b>☰</b> das Inhaltsverzeichnis, und <b>←</b> bringt dich zurück zur Startseite.</p>", ""),
     ("e07-wenn-dann", "#f6dc94", "Antippen für mehr",
      "<p>Damit es nicht zu viel auf einmal wird, sind Hintergründe zugeklappt: <b>Die Studien dahinter</b>, <b>Für Fachpersonen</b> und der <b>Quellenabgleich</b>.</p>"
-     "<p>Tipp auf einen Kasten mit Pfeil, wenn du mehr wissen möchtest.</p>",
+     "<p>Tipp auf einen Kasten mit Pfeil, wenn du mehr wissen möchtest. <span class=\"app-ql\">Gepunktet unterstrichene</span> Begriffe erklären sich kurz und führen dich zur passenden Stelle, egal in welchem Kapitel.</p>",
      '<div class="t-demo-mehr"><span>›</span> Die Studien dahinter <em>antippen für mehr</em></div>'),
     ("g01-mythen-detektivinnen", "#f3c0c9", "Suchen und finden",
      "<p>Auf der Startseite durchsucht das Suchfeld alle Kapitel auf einmal, zum Beispiel nach <i>Kaffee</i>, <i>Folsäure</i> oder <i>Seitenschlaf</i>.</p>"
      "<p>Ein Treffer springt direkt an die richtige Stelle und markiert das Wort gelb.</p>",
      '<div class="t-demo-suche">🔍 Koffein</div>'),
+    ("e02-tellermodell", "#bcdcc6", "Mitmachen",
+     "<p><b>Wie geht es dir heute?</b> Tipp an, wie du dich fühlst, und du bekommst zwei, drei kleine Schritte aus der Broschüre.</p>"
+     "<p>Im <b>Teller-Baukasten</b> stellst du einen Teller zusammen und siehst, wie blutzuckerfreundlich er ist. Im <b>Mythen-Quiz</b> rätst du erst und erfährst dann, was stimmt.</p>"
+     "<p>Mit <b>❓</b> merkst du dir beim Lesen Fragen. Unter <b>Meine Fragen</b> wartet die Liste für deinen nächsten Termin.</p>", ""),
     ("s06-hebamme-beraet", "#c6dfec", "Die Evidenz-Ampel",
      "<p>Unter jeder Aussage siehst du, wie gut sie belegt ist:</p>",
      '<p class="t-ampel"><span class="amp g">gut belegt</span> Leitlinien, große Studien und Übersichtsarbeiten sind sich einig.</p>'
@@ -44,4 +48,4 @@ FOLIEN = [
      "<p>Tipp im Browser-Menü auf <b>„Zum Startbildschirm hinzufügen“</b>. Dann öffnet sich Klug versorgt wie eine App und funktioniert auch ohne Internet.</p>"
      "<p class=\"t-klein\">Die App ersetzt keine Beratung durch deine Hebamme oder Ärztin. Bei Warnzeichen wende dich bitte sofort an deine Praxis oder Klinik.</p>", ""),
 ]
-GARTEN_START = 6   # Folie, mit der die Garten-Anleitung beginnt
+GARTEN_START = 7   # Folie, mit der die Garten-Anleitung beginnt

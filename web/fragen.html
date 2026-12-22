@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meine Fragen · Klug versorgt</title>
+<meta name="theme-color" content="#fdf6ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/garten.css">
+<link rel="stylesheet" href="assets/mitmachen.css">
+</head>
+<body>
+<header class="g-leiste">
+  <a class="g-knopf" href="index.html" aria-label="Zur Startseite"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="g-titel">Meine Fragen</div>
+  <button class="g-knopf" id="f-teilen" aria-label="Liste teilen oder kopieren"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></button>
+</header>
+<main class="g-main">
+  <section class="g-karte">
+    <div class="g-kopf"><div class="g-bild">{{SVG:s06-hebamme-beraet}}</div>
+      <div><p class="kicker">Für die nächste Vorsorge</p><h2>Was möchte ich fragen?</h2></div></div>
+    <p class="g-klein">Sammle hier deine Fragen. Beim Lesen geht das auch über den Knopf ❓ unten links oder über „Frage merken“ bei einem Begriff. Beim Termin hakst du ab, was besprochen ist.</p>
+    <form class="g-eigene" id="f-form"><input id="f-neu" placeholder="Meine Frage …" autocomplete="off" maxlength="300"><button aria-label="Frage hinzufügen">+</button></form>
+    <ul class="f-liste" id="f-offen"></ul>
+    <details class="app-mehr g-mehr" id="f-erledigt-box"><summary>Schon besprochen</summary><ul class="f-liste" id="f-erledigt"></ul></details>
+  </section>
+  <details class="karte-info">
+    <summary>Ideen für Fragen</summary>
+    <ul>
+      <li>Liegt meine Gewichtszunahme im Rahmen?</li>
+      <li>Habe ich ein erhöhtes Risiko für Präeklampsie, und brauche ich ASS?</li>
+      <li>Wann ist mein Zuckertest?</li>
+      <li>Welche Nährstoffe soll ich ergänzen, und welche nicht?</li>
+      <li>Welche Bewegung passt gerade zu mir?</li>
+    </ul>
+    <p class="g-klein">Tipp auf eine Idee, um sie zu übernehmen.</p>
+  </details>
+</main>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
+<script src="assets/fragen.js" defer></script>
+</body>
+</html>

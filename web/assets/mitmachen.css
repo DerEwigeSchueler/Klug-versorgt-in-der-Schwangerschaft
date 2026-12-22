@@ -1,0 +1,50 @@
+/* Teller-Baukasten, Mythen-Quiz, Meine Fragen */
+.tb-h{font-size:20px;margin:0 0 6px}
+.tb-gr{font:600 13px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin:14px 0 6px}
+.tb-chip{background:#fff;position:relative}
+.tb-chip:active{background:var(--tint)}
+.gi{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;margin-left:3px;vertical-align:1px}
+.gi.n{background:#cfe8d6;color:#2f6b45}.gi.m{background:#f8e3a8;color:#7a5a10}.gi.h{background:#f6c9c0;color:#8c3b2c}
+.tb-teller-wrap{display:flex;align-items:center;gap:12px;margin:8px 0}
+#tb-teller{flex:0 0 min(58%,240px);height:auto;overflow:visible}
+.tb-stueck{animation:tb-rein .4s cubic-bezier(.3,1.5,.5,1);transform-origin:110px 110px}
+@keyframes tb-rein{from{transform:scale(.85);opacity:.4}}
+.tb-sterne{flex:1;text-align:center}
+.tb-s{display:block;font-size:24px;letter-spacing:2px}
+.tb-sterne small{display:block;font:italic 600 15px Lora,serif;color:#a35c78;margin-top:4px}
+.tb-auf{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:4px 0 8px}
+.tb-auf button{font:inherit;font-size:13px;border:1.4px solid #3f3a47;background:var(--tint);border-radius:999px;padding:3px 10px;cursor:pointer}
+.tb-rueck p{margin:6px 0;font-size:14.5px}
+.tb-rueck b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f8d2b6;margin-right:4px;font-size:13px}
+/* Quiz */
+.q-stand{margin-left:auto;font-weight:600;color:var(--terra);font-size:14px;min-width:44px;text-align:right}
+.q-karte{text-align:center}
+.q-bild svg{width:min(300px,90%);height:auto;display:block;margin:0 auto}
+.q-satz{font:italic 500 21px/1.4 Lora,serif;color:var(--braun);margin:6px 4px 14px}
+.q-satz.klein{font-size:15px;margin:0}
+.q-fakt{font-size:19px;margin:4px 0 8px}
+.q-knoepfe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.q-knoepfe button,.q-mehr{font:600 16px Poppins,sans-serif;border:1.6px solid #3f3a47;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;color:#3f3a47;box-shadow:3px 3px 0 #3f3a47;transition:transform .1s}
+.q-knoepfe button:active,.q-mehr:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #3f3a47}
+.q-ja{background:#bcdcc6}.q-nein{background:#f3c0c9}.q-weiter{background:#c47a5e;color:#fff!important}.q-mehr{background:#fff;font-size:14.5px}
+.q-urteil{font:700 22px Lora,serif;margin:4px 0 6px;animation:tb-rein .4s cubic-bezier(.3,1.5,.5,1)}
+.q-urteil.ok{color:#2f6b45}.q-urteil.fast{color:#a35c78}
+.q-fortschritt{display:flex;gap:5px;justify-content:center;margin:10px 0 2px}
+.q-fortschritt i{width:9px;height:9px;border-radius:50%;background:#ead9c8}
+.q-fortschritt i.fertig{background:#c47a5e}.q-fortschritt i.jetzt{background:#3f3a47;transform:scale(1.25)}
+.q-ergebnis{font:700 20px Lora,serif;color:var(--braun);margin:4px 0}.q-ergebnis b{font-size:46px;color:var(--terra)}
+#q-inhalt p{text-align:left}#q-inhalt .q-satz,#q-inhalt .q-urteil,#q-inhalt .kicker,#q-inhalt .q-ergebnis{text-align:center}
+#q-inhalt>h3{text-align:left}
+/* Fragen */
+.f-liste{list-style:none;padding:0;margin:10px 0}
+.f-liste li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px dashed var(--linie)}
+.f-liste li>span{flex:1}
+.f-liste small{display:block;color:var(--leise);font-size:12px}
+.f-liste li.x>span{text-decoration:line-through;color:var(--leise)}
+.f-haken{flex:0 0 26px;height:26px;border-radius:8px;border:1.6px solid #3f3a47;background:#fff;cursor:pointer;font-weight:700;color:#2f6b45}
+.f-liste li.x .f-haken{background:#cfe8d6}
+.f-weg{border:0;background:none;font-size:20px;color:var(--leise);cursor:pointer;line-height:1}
+.f-leer{color:var(--leise);font-style:italic;justify-content:center}
+.karte-info li{cursor:default}
+#f-erledigt-box[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.tb-stueck,.q-urteil{animation:none}}

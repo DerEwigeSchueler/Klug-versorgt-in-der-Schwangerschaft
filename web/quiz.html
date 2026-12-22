@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mythen-Quiz · Klug versorgt</title>
+<meta name="theme-color" content="#fdf6ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/garten.css">
+<link rel="stylesheet" href="assets/mitmachen.css">
+</head>
+<body>
+<header class="g-leiste">
+  <a class="g-knopf" href="index.html" aria-label="Zur Startseite"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="g-titel">Mythen-Quiz</div>
+  <span class="q-stand" id="q-stand"></span>
+</header>
+<main class="g-main">
+  <section class="g-karte q-karte" id="q-karte" aria-live="polite">
+    <div class="q-bild">{{SVG:g01-mythen-detektivinnen}}</div>
+    <div id="q-inhalt"></div>
+  </section>
+  <details class="karte-info">
+    <summary>Warum ein Quiz?</summary>
+    <p>Wer Wissen aktiv abruft, behält es besser als beim erneuten Lesen. Auch falsch geraten hilft: Die Antwort danach bleibt besser hängen.</p>
+    <p><span class="amp g">gut belegt</span> Roediger &amp; Karpicke 2006, Psychological Science; Übersicht: Dunlosky u. a. 2013</p>
+  </details>
+</main>
+<div class="g-konfetti" id="g-konfetti" aria-hidden="true"></div>
+<script id="q-daten" type="application/json">{{MYTHEN}}</script>
+<script src="assets/quiz.js" defer></script>
+<script src="assets/anim.js" defer></script>
+</body>
+</html>

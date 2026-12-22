@@ -47,3 +47,4 @@
 .tour-oeffnen{display:block;margin:10px auto 0;font:inherit;font-size:14px;border:1px solid #c47a5e;background:#fffaf3;color:#c47a5e;border-radius:999px;padding:7px 16px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.t-pflanzen i,.t-demo-mehr span{animation:none}.t-bahn{scroll-behavior:auto}}
 .t-unter{font:italic 500 17px/1.35 Lora,serif;color:#a35c78;text-align:center;margin:-4px 0 12px!important}
+.tour .app-ql{text-decoration:underline dotted #c47a5e 2px;text-underline-offset:3px}

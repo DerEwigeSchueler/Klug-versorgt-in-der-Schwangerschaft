@@ -59,16 +59,25 @@ KAPITEL = [
     },
     {
         "slug": "krankheiten",
-        "titel": "Übelkeit & Krankheiten",
-        "unter": "Wenn es dir nicht gut geht",
+        "titel": "Auf deinen Körper hören",
+        "unter": "Beschwerden verstehen und gut begleitet sein",
         "datei": "broschuere/kapitel-schwangerschaftskrankheiten/index.html",
         "bild": "k01-wegweiser",
         "farbe": "#d7ccef",
         "zoom": "selbst",       # das Kapitel zoomt selbst (body{zoom:1.22}); App-Leiste gleicht nur aus
-        "entwurf": True,        # erst nach Jasmins Freigabe live
         "schnell": ("s2", "🧭 Wegweiser: Wann rufe ich an?"),
     },
 ]
+KAPITEL.append({
+    "slug": "organisatorisches",
+    "titel": "Alles geregelt",
+    "unter": "Termine, Fristen und Papierkram",
+    "datei": "broschuere/kapitel-organisatorisches/index.html",
+    "bild": "o01-alles-im-blick",
+    "farbe": "#f6dc94",
+    "zoom": True,
+    "entwurf": True,        # erst nach Jasmins Freigabe live
+})
 KAPITEL = [k for k in KAPITEL if MIT_ENTWUERFEN or not k.get("entwurf")]
 
 # Kästen, die in der App zugeklappt erscheinen ("antippen für mehr")
@@ -143,7 +152,7 @@ def baue_kapitel(k, index):
         st.string = css
     head = soup.head
     head.append(BeautifulSoup('<link rel="stylesheet" href="../assets/fonts.css">', "html.parser"))
-    head.append(BeautifulSoup('<link rel="stylesheet" href="../assets/app.css">', "html.parser"))
+    head.append(BeautifulSoup('<link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="../assets/kurzinfo.css">', "html.parser"))
     head.append(BeautifulSoup(
         '<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#fdf6ec">'
         '<link rel="apple-touch-icon" href="../assets/icons/icon-180.png"><link rel="icon" href="../assets/icons/icon-192.png">', "html.parser"))
@@ -166,7 +175,8 @@ def baue_kapitel(k, index):
         h = sec.find(["h1", "h2"])
         titel = text_of(h) if h else ""
         # Seiten ohne Text-Überschrift (z. B. Bildseiten) bekommen keinen Eintrag
-        txt = text_of(sec)
+        txt = re.sub(r"\s+", " ", " ".join(t for t in sec.find_all(string=True)
+                                          if not t.find_parent(["svg", "script", "style"]) and not t.find_parent(class_="nur-druck"))).strip()
         if titel:
             inhalt.append({"id": sid, "t": kurz(titel, 70)})
         index.append({
@@ -197,13 +207,99 @@ def baue_kapitel(k, index):
     body.insert(0, leiste)
     body.append(BeautifulSoup(
         '<footer class="app-fuss"><a href="../index.html">← Zurück zu allen Kapiteln</a></footer>'
-        '<script src="../assets/app.js" defer></script><script src="../assets/anim.js" defer></script>', "html.parser"))
+        '<script src="../assets/app.js" defer></script><script src="../assets/anim.js" defer></script>'
+        '<script src="../assets/kurzinfo.js" defer></script><script src="../assets/fragen.js" defer></script>', "html.parser"))
 
-    ziel = OUT / "kapitel" / f'{k["slug"]}.html'
-    ziel.parent.mkdir(parents=True, exist_ok=True)
-    ziel.write_text(str(soup), encoding="utf-8")
     k["inhalt"] = inhalt
-    return ziel
+    k["soup"] = soup
+    return soup
+
+
+# ---------- Querverweise ----------
+NICHT_IN = {"a", "h1", "h2", "h3", "h4", "summary", "script", "style", "svg", "button", "label",
+            "input", "textarea", "option", "title", "mark", "output", "nav", "header", "footer"}
+
+
+def ziel_finden(slug, ueberschrift):
+    """Sprungziel (Datei, Anker, Titel) zu einer Überschrift; None, wenn es sie nicht gibt."""
+    if slug == "garten":
+        return ("garten.html", ueberschrift, "Mein Garten", None)
+    k = next((k for k in KAPITEL if k["slug"] == slug), None)
+    if not k:
+        return None
+    soup = k["soup"]
+    for h in soup.find_all(["h1", "h2", "h3", "h4"]):
+        if h.find_parent(["header", "nav", "details"]) and not h.find_parent("section"):
+            continue
+        if text_of(h).startswith(ueberschrift):
+            sec = h.find_parent("section")
+            erstes = sec.find(["h1", "h2"]) if sec else None
+            if erstes is h and sec.get("id"):
+                anker = sec["id"]
+            else:
+                anker = h.get("id") or "z-" + re.sub(r"[^a-z0-9]+", "-", ueberschrift.lower()).strip("-")[:40]
+                h["id"] = anker
+            return (f"kapitel/{slug}.html", anker, k["titel"], sec.get("id") if sec else None)
+    print("  Hinweis: Ziel nicht gefunden:", slug, ueberschrift)
+    return None
+
+
+def begriffe_aufloesen():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from begriffe import BEGRIFFE
+    slugs = {k["slug"] for k in KAPITEL}
+    liste = []
+    for muster, name, erkl, ziel, ziel_neu in BEGRIFFE:
+        wahl = ziel_neu if ziel_neu and ziel_neu[0] in slugs else ziel
+        z = ziel_finden(*wahl) if wahl else None
+        if z:
+            liste.append({"re": re.compile(muster), "name": name, "erkl": erkl,
+                          "datei": z[0], "anker": z[1], "wohin": z[2], "sec": z[3], "slug": wahl[0]})
+    return liste
+
+
+def verlinke(soup, begriffe, eigener_slug, praefix):
+    """Je Abschnitt jeden Begriff einmal antippbar machen (nicht in Überschriften, Links, Feldern)."""
+    n = 0
+    bereiche = [x for x in soup.find_all("section") if not x.find_parent("section")] or [soup.body]
+    for sec in bereiche:
+        schon = set()
+        for t in list(sec.find_all(string=True)):
+            if not t.strip() or isinstance(t, Comment):
+                continue
+            eltern = [p for p in t.parents if p is not None and p.name]
+            if any(p.name in NICHT_IN for p in eltern):
+                continue
+            if any(c.startswith("app-") or c in ("g-chips", "g-chip") for p in eltern for c in (p.get("class") or [])):
+                continue
+            knoten = t
+            while knoten is not None:
+                text = str(knoten)
+                treffer = None
+                for i, b in enumerate(begriffe):
+                    if i in schon or (b["slug"] == eigener_slug and (not b["sec"] or b["sec"] == sec.get("id"))):
+                        continue
+                    m = b["re"].search(text)
+                    if m and (treffer is None or m.start() < treffer[1].start()):
+                        treffer = (i, m)
+                if not treffer:
+                    break
+                i, m = treffer
+                b = begriffe[i]
+                a = soup.new_tag("a", attrs={"class": "app-ql", "href": praefix + b["datei"] + "#" + b["anker"], "data-b": str(i)})
+                a.string = m.group(0)
+                vor, nach = soup.new_string(text[:m.start()]), soup.new_string(text[m.end():])
+                knoten.replace_with(vor)
+                vor.insert_after(a)
+                a.insert_after(nach)
+                schon.add(i)
+                n += 1
+                knoten = nach
+    daten = [{"n": b["name"], "e": b["erkl"], "h": praefix + b["datei"] + "#" + b["anker"], "w": b["wohin"]} for b in begriffe]
+    tag = soup.new_tag("script", attrs={"type": "application/json", "id": "app-begriffe"})
+    tag.string = json.dumps(daten, ensure_ascii=False)
+    soup.body.append(tag)
+    return n
 
 
 def svg_inline(name, cls="ill", praefix=""):
@@ -218,18 +314,49 @@ def svg_inline(name, cls="ill", praefix=""):
     return s.replace("<svg", f'<svg class="{cls}" aria-hidden="true"', 1)
 
 
+def eindeutige_ids(soup):
+    """Jede eingebettete Grafik bekommt eigene ids (z. B. clipPath mensch1), sonst verschwinden Teile."""
+    for n, svg in enumerate(soup.find_all("svg")):
+        if svg.find_parent("svg"):
+            continue
+        ids = {el["id"] for el in svg.find_all(id=True)}
+        if not ids:
+            continue
+        neu = {i: f"v{n}-{i}" for i in ids}
+        for el in svg.find_all(id=True):
+            el["id"] = neu[el["id"]]
+        for el in [svg] + svg.find_all(True):
+            for att, wert in list(el.attrs.items()):
+                if isinstance(wert, str) and "#" in wert:
+                    w = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{neu.get(m.group(1), m.group(1))})", wert)
+                    if att in ("href", "xlink:href") and w.startswith("#") and w[1:] in neu:
+                        w = "#" + neu[w[1:]]
+                    el[att] = w
+        for st in svg.find_all("style"):
+            st.string = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{neu.get(m.group(1), m.group(1))})", st.string or "")
+
+
 def animiere(soup):
+    eindeutige_ids(soup)
     """Figuren-Gruppen in Kluglinge-SVGs für sanfte Animationen markieren."""
     n = 0
     for svg in soup.find_all("svg"):
         figs = [g for g in svg.find_all("g", recursive=False) if (g.get("transform") or "").startswith("translate")]
-        if not figs or len(figs) > 8:
+        if not figs or len(figs) > 8 or svg.find_parent(id="anders"):   # Fehlgeburt-Seite: ruhig lassen
             continue
         svg["class"] = (svg.get("class") or []) + ["k-anim"]
         for i, g in enumerate(figs):
             w = soup.new_tag("g", attrs={"class": "k-fig", "style": f"--i:{i}"})
             g.wrap(w)
             n += 1
+            # Augen: kleine dunkle Punkte blinzeln ab und zu
+            for e in g.find_all(["ellipse", "circle"]):
+                try:
+                    r = float(e.get("ry") or e.get("r") or 99)
+                except ValueError:
+                    continue
+                if (e.get("fill") or "").lower() in ("#3f3a47", "#2e2a33") and r <= 4.5:
+                    e["class"] = (e.get("class") or []) + ["k-auge"]
     return n
 
 
@@ -247,14 +374,50 @@ def tour_html(start=0):
 </div>'''
 
 
+BEGRIFFE_AUFGELOEST = []
+DATEN = {}
+
+
 def seite_mit_svgs(name):
     html = (WEB / name).read_text(encoding="utf-8")
     html = re.sub(r"\{\{SVG:([\w-]+)\}\}", lambda m: svg_inline(m.group(1)), html)
     from tour import GARTEN_START
     html = html.replace("{{TOUR}}", tour_html(GARTEN_START))
+    for k, v in DATEN.items():
+        html = html.replace("{{%s}}" % k, json.dumps(v, ensure_ascii=False).replace("</", "<\\/"))
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)
+    if soup.find(attrs={"data-querverweise": True}):
+        bereich = soup.find(attrs={"data-querverweise": True})
+        print(f"  {name}: {verlinke(soup, BEGRIFFE_AUFGELOEST, name.split('.')[0], '')} Querverweise")
     return str(soup)
+
+
+AMPELTEXT = {"g": "gut belegt", "y": "teilweise belegt", "o": "kaum untersucht"}
+
+
+def heute_html():
+    """„Wie geht es dir heute?“: Befinden antippen, passende Mini-Schritte mit Link ins Kapitel."""
+    from heute import BEFINDEN
+    chips, tipps = [], []
+    for bid, emoji, label, liste in BEFINDEN:
+        chips.append(f'<button type="button" class="h-chip" data-b="{bid}" aria-pressed="false"><span>{emoji}</span>{label}</button>')
+        lis = []
+        for text, ziel, amp in liste:
+            href = wohin = None
+            if ziel and ziel[0] == "teller":
+                href, wohin = "teller.html", "Teller-Baukasten"
+            elif ziel:
+                z = ziel_finden(*ziel)
+                if z:
+                    href, wohin = (f"{z[0]}#{z[1]}", z[2])
+                elif ziel[0] != "krankheiten":
+                    print("  Hinweis: Heute-Ziel fehlt:", ziel)
+            a = f' <a class="h-mehr" href="{href}">Mehr dazu: {wohin} →</a>' if href else ""
+            am = f' <span class="amp {amp}">{AMPELTEXT[amp]}</span>' if amp else ""
+            lis.append(f"<li>{text}{am}{a}</li>")
+        tipps.append(f'<div class="h-tipps" data-b="{bid}" hidden><p class="h-satz">Such dir einen kleinen Schritt aus. Einer reicht.</p><ul>{"".join(lis)}</ul></div>')
+    return f'<div class="h-chips" role="group" aria-label="Wie geht es dir heute?">{"".join(chips)}</div>{"".join(tipps)}'
 
 
 def baue_start():
@@ -273,10 +436,12 @@ def baue_start():
     schnell = "".join(f'<a class="schnell" href="kapitel/{k["slug"]}.html#{k["schnell"][0]}">{k["schnell"][1]}</a>' for k in KAPITEL if k.get("schnell"))
     html = html.replace("{{SCHNELL}}", schnell)
     html = html.replace("{{TOUR}}", tour_html(0))
+    html = html.replace("{{HEUTE}}", heute_html())
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)
     (OUT / "index.html").write_text(str(soup), encoding="utf-8")
-    (OUT / "garten.html").write_text(seite_mit_svgs("garten.html"), encoding="utf-8")
+    for seite in ("garten.html", "teller.html", "quiz.html", "fragen.html"):
+        (OUT / seite).write_text(seite_mit_svgs(seite), encoding="utf-8")
 
 
 def icons():
@@ -314,6 +479,19 @@ def main():
     index = []
     for k in KAPITEL:
         baue_kapitel(k, index)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import mitmachen
+    soups = {k["slug"]: k["soup"] for k in KAPITEL}
+    DATEN["GI"] = mitmachen.gi_liste(soups["ernaehrung"])
+    DATEN["MYTHEN"] = mitmachen.mythen(soups["good-to-know"])
+    global BEGRIFFE_AUFGELOEST
+    BEGRIFFE_AUFGELOEST = begriffe_aufloesen()
+    for k in KAPITEL:
+        n = verlinke(k["soup"], BEGRIFFE_AUFGELOEST, k["slug"], "../")
+        ziel = OUT / "kapitel" / f'{k["slug"]}.html'
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_text(str(k["soup"]), encoding="utf-8")
+        print(f"  {k['slug']}: {n} Querverweise")
     (OUT / "suche.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     baue_start()
     icons()

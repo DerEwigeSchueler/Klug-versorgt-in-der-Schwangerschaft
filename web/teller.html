@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teller-Baukasten · Klug versorgt</title>
+<meta name="theme-color" content="#fdf6ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/garten.css">
+<link rel="stylesheet" href="assets/kurzinfo.css">
+<link rel="stylesheet" href="assets/mitmachen.css">
+</head>
+<body>
+<header class="g-leiste">
+  <a class="g-knopf" href="index.html" aria-label="Zur Startseite"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="g-titel">Teller-Baukasten</div>
+  <button class="g-knopf" id="tb-leeren" aria-label="Teller leeren"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>
+</header>
+<main class="g-main" data-querverweise>
+  <section class="g-karte tb-buehne">
+    <p class="g-klein">Tipp an, was auf deinen Teller kommt. Die App zeigt dir, wie blutzuckerfreundlich er ist. Nach dem Tellermodell: halb Gemüse, ein Viertel Vollkorn, ein Viertel Eiweiß.</p>
+    <div class="tb-teller-wrap">
+      <svg id="tb-teller" viewBox="0 0 220 220" role="img" aria-label="Dein Teller"></svg>
+      <div class="tb-sterne" id="tb-sterne" aria-live="polite"></div>
+    </div>
+    <ul class="tb-auf" id="tb-auf" aria-label="Auf deinem Teller"></ul>
+    <div class="tb-rueck" id="tb-rueck" aria-live="polite"></div>
+  </section>
+  <section class="g-karte">
+    <h2 class="tb-h">Was kommt drauf?</h2>
+    <div id="tb-auswahl"></div>
+    <p class="g-klein">GI-Werte aus der GI-Liste im Kapitel Ernährung (Durchschnittswerte, Atkinson u. a. 2008). Gemüse wie Salat oder Brokkoli hat so wenig Kohlenhydrate, dass sich kein GI messen lässt.</p>
+  </section>
+  <details class="karte-info">
+    <summary>Gut zu wissen</summary>
+    <p>Der GI ist nur ein Puzzleteil. Auch die Menge zählt, und Gemüse, Eiweiß und Fett auf demselben Teller bremsen den Blutzuckeranstieg. Das Tellermodell ist eine bewährte Faustregel aus der Diabetesberatung.</p>
+    <p><span class="amp g">gut belegt</span> Tellermodell als Empfehlung (Netzwerk Gesund ins Leben 2018) · <span class="amp y">teilweise belegt</span> GI-Kost in der Schwangerschaft</p>
+  </details>
+</main>
+<div class="g-konfetti" id="g-konfetti" aria-hidden="true"></div>
+<div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
+<script id="tb-gi" type="application/json">{{GI}}</script>
+<script src="assets/teller.js" defer></script>
+<script src="assets/kurzinfo.js" defer></script>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/start.css">
 <link rel="stylesheet" href="assets/tour.css">
 <link rel="stylesheet" href="assets/garten.css">
+<link rel="stylesheet" href="assets/kurzinfo.css">
 </head>
 <body>
 <header class="g-leiste">
@@ -22,7 +23,7 @@
   <button class="g-knopf" id="g-tag-vor" aria-label="Nächster Tag"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
 </header>
 
-<main class="g-main">
+<main class="g-main" data-querverweise>
   <!-- Garten-Bühne -->
   <section class="g-buehne" aria-label="Dein Garten">
     <p class="g-gruss" id="g-gruss">Schön, dass du da bist.</p>
@@ -111,7 +112,7 @@
     <div class="g-abzeichen" id="g-abzeichen"></div>
   </section>
 
-  <button type="button" class="tour-oeffnen" data-tour="6">✨ So funktioniert der Garten</button>
+  <button type="button" class="tour-oeffnen" data-tour="7">✨ So funktioniert der Garten</button>
   <section class="info">
     <details class="karte-info">
       <summary>Warum ein Spiel? Die Studien dahinter</summary>
@@ -149,6 +150,7 @@
 <div class="g-konfetti" id="g-konfetti" aria-hidden="true"></div>
 <div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
 <script src="assets/garten.js" defer></script>
+<script src="assets/kurzinfo.js" defer></script><script src="assets/fragen.js" defer></script>
 <script src="assets/anim.js" defer></script>
 <script src="assets/tour.js" defer></script>
 {{TOUR}}
