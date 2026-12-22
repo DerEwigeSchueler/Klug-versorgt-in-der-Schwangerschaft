@@ -60,3 +60,4 @@ svg.k-anim.k-tipp .k-fig{animation:k-huepf .7s cubic-bezier(.3,1.6,.5,1) both;an
 @keyframes k-atmen{0%,100%{transform:none}50%{transform:scaleY(1.025) translateY(-.5px)}}
 @keyframes k-huepf{0%,100%{transform:none}35%{transform:translateY(-9px) scaleY(1.04)}65%{transform:scaleY(.95)}}
 @media (prefers-reduced-motion:reduce){svg.k-anim .k-fig{animation:none!important}}
+.unter{font:italic 500 19px/1.35 Lora,serif;color:#a35c78;margin:4px 0 0}

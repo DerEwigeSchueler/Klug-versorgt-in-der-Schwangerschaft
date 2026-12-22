@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/tour.css">
 <link rel="stylesheet" href="assets/garten.css">
 </head>
 <body>
@@ -109,12 +110,13 @@
     <div class="g-abzeichen" id="g-abzeichen"></div>
   </section>
 
+  <button type="button" class="tour-oeffnen" data-tour="6">✨ So funktioniert der Garten</button>
   <section class="info">
     <details class="karte-info">
       <summary>Warum ein Spiel? Die Studien dahinter</summary>
       <p><b>Selbstbeobachtung:</b> In der HealthyMoms-Studie (Schweden) hingen mehr Einträge in der App, vor allem zur Bewegung, mit etwas weniger Gewichtszunahme und besserer Ernährungsqualität zusammen. Kleine Effekte, Auswertung innerhalb der App-Gruppe.<br><span class="amp y">teilweise belegt</span> Henriksson et al. 2022, Sci Rep</p>
       <p><b>Spielelemente:</b> In 16 randomisierten Studien bewegten sich Menschen mit spielerischen Apps etwas mehr (Hedges g = 0,42). Nach dem Ende der Programme wurde der Effekt deutlich kleiner, und viele Studien waren klein.<br><span class="amp y">teilweise belegt</span> Mazeas et al. 2022, J Med Internet Res</p>
-      <p><b>Gewohnheiten brauchen Zeit:</b> Bis eine Handlung automatisch lief, dauerte es im Mittel 66 Tage (Spanne 18 bis 254). Ein einzelner ausgelassener Tag schadete nicht. Darum reißt deine Kette erst nach zwei verpassten Tagen hintereinander.<br><span class="amp y">teilweise belegt</span> Lally et al. 2010, Eur J Soc Psychol (kleine Stichprobe)</p>
+      <p><b>Gewohnheiten brauchen Zeit:</b> Bis eine Handlung automatisch lief, dauerte es im Mittel 66 Tage (Spanne 18 bis 254 Tage). Eine Übersichtsarbeit über 20 Studien kommt auf etwa 2 bis 5 Monate. Ein einzelner ausgelassener Tag schadete nicht. Darum reißt deine Kette erst nach zwei verpassten Tagen hintereinander.<br><span class="amp y">teilweise belegt</span> Lally et al. 2010, Eur J Soc Psychol (kleine Stichprobe); Singh et al. 2024, Healthcare</p>
       <p><b>Fortschritt festhalten:</b> Wer seinen Fortschritt beobachtet, erreicht Ziele eher (138 Studien, rund 20.000 Menschen). Am stärksten wirkte es, wenn der Fortschritt aufgeschrieben oder anderen erzählt wurde.<br><span class="amp g">gut belegt</span> Harkin et al. 2016, Psychological Bulletin</p>
       <p><b>Unterstützung:</b> Ermutigung und Mitmachen von Familie und Freunden hängen mit mehr Bewegung zusammen, aber nur schwach und vor allem in Beobachtungsstudien. Darum ist „Wer geht mit?“ eine Einladung, kein Muss.<br><span class="amp y">teilweise belegt</span> Laird et al. 2016 (Jugendliche), Studien mit Schwangeren fehlen weitgehend</p>
       <p><b>Pause-Tage:</b> Bei Übelkeit, Krankheit oder vollen Tagen pausiert dein Garten, statt zu welken. Dass Pausen der Gewohnheit nicht schaden, wurde nicht eigens untersucht, passt aber zu Lally et al. 2010.<br><span class="amp o">kaum untersucht</span> Erfahrungswissen</p>
@@ -147,5 +149,7 @@
 <div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
 <script src="assets/garten.js" defer></script>
 <script src="assets/anim.js" defer></script>
+<script src="assets/tour.js" defer></script>
+{{TOUR}}
 </body>
 </html>

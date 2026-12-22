@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Klug versorgt · deine Schwangerschafts-Broschüre</title>
+<title>Klug versorgt · Wissen, das trägt. Gewohnheiten, die wachsen.</title>
 <meta name="claude:search" content="Web-App zu einer illustrierten Broschüre für Schwangere mit vier Kapiteln zu Ernährung und Mikrobiom, Bewegung und Schlaf, Nährstoffen und Medikamenten sowie Mythen und Wissenschaft. Man sucht im Volltext, klappt Studien und Hintergründe per Antippen auf, füllt Felder aus und führt im Bereich Mein Garten ein spielerisches Bewegungs- und Teller-Tagebuch mit Abzeichen. Warme Pastellfarben mit handgezeichneten Formfiguren, ähnlich einer Gesundheits- und Gewohnheits-App.">
 <meta name="description" content="Evidenzbasierte, liebevoll illustrierte Broschüre für Schwangere: Ernährung, Mikrobiom, Bewegung, Schlaf, Nährstoffe, Medikamente und Mythen.">
 <meta name="theme-color" content="#fdf6ec">
@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/start.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
 <body>
 <main class="start">
@@ -19,6 +20,7 @@
     {{HELD}}
     <p class="kicker">Deine Broschüre</p>
     <h1>Klug versorgt</h1>
+    <p class="unter">Wissen, das trägt. Gewohnheiten, die wachsen.</p>
     <p class="lead">Ernährung, Bewegung, Schlaf, Nährstoffe und die großen Mythen der Schwangerschaft, so erklärt, wie die Forschung sie heute sieht.</p>
   </section>
 
@@ -68,10 +70,13 @@
       <p id="eintraege-info">Noch keine Einträge gespeichert.</p>
       <button class="knopf-leise" id="eintraege-loeschen" type="button">Alle meine Einträge auf diesem Gerät löschen</button>
     </details>
+    <button type="button" class="tour-oeffnen" data-tour="0">✨ Anleitung ansehen</button>
     <p class="hinweis">Diese Broschüre ersetzt keine Beratung durch deine Hebamme oder Ärztin. Bei Warnzeichen wende dich bitte sofort an deine Praxis oder Klinik.</p>
   </section>
 </main>
 <script src="assets/start.js" defer></script>
 <script src="assets/anim.js" defer></script>
+<script src="assets/tour.js" defer></script>
+{{TOUR}}
 </body>
 </html>

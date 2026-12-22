@@ -31,13 +31,13 @@
   const PFLANZEN = ["Brokkoli", "Karotte", "Paprika", "Tomate", "Gurke", "Spinat", "Apfel", "Beeren", "Banane", "Haferflocken",
     "Vollkornbrot", "Linsen", "Kichererbsen", "Bohnen", "Walnüsse", "Leinsamen", "Kräuter", "Zwiebel"];
   const GEWOHNHEITEN = [
-    ["spaziergang", "Verdauungs-Spaziergang", "Wenn ich vom Essen aufstehe, gehe ich 10 Minuten.", "g"],
+    ["spaziergang", "Verdauungs-Spaziergang", "Wenn ich vom Essen aufstehe, gehe ich 10 Minuten.", "y"],
     ["sitzpause", "Sitz-Unterbrecher", "Wenn ich 30 Minuten gesessen habe, gehe ich 2–5 Minuten.", "y"],
     ["beckenboden", "Beckenboden beim Zähneputzen", "Wenn ich die Zahnbürste nehme, spanne ich 10-mal sanft an.", "g"],
     ["telefon", "Telefonieren im Gehen", "Wenn das Telefon klingelt, stehe ich auf und gehe.", "y"],
     ["theraband", "Theraband zur Serie", "Wenn der Vorspann läuft, mache ich 10 sanfte Züge.", "g"],
     ["tablette", "Folsäure + Jod zum Anker", "Nachdem ich den Wasserkocher anschalte, nehme ich meine Tablette.", "o"],
-    ["gemuese", "Gemüse zuerst", "Wenn ich mir den Teller fülle, kommt zuerst das Gemüse drauf.", "y"],
+    ["gemuese", "Gemüse zuerst", "Wenn ich mir den Teller fülle, kommt zuerst das Gemüse drauf.", "o"],
     ["wasser", "Wasserglas in Sicht", "Wenn ich mich an den Tisch setze, steht ein Glas Wasser da.", "y"],
     ["seite", "Seiten-Routine (ab 28. SSW)", "Wenn ich das Licht ausmache, lege ich mich auf die Seite.", "y"],
     ["gedanken", "Gedanken parken", "Wenn ich mich abends hinsetze, schreibe ich 5 Minuten auf, was morgen ansteht.", "o"],
@@ -101,7 +101,7 @@
     ["pause", "🌙", "Gut für mich gesorgt", "Einen Pause-Tag genommen, statt dich zu quälen.", () => Object.values(D.tage).some(t => t.pause)],
     ["rueck", "🪞", "Rückblick", "Einen Wochenrückblick geschrieben.", () => Object.values(D.rueck).some(r => Object.values(r).some(v => v && v.trim()))],
     ["tage21", "🌳", "21 Gartentage", "An 21 Tagen etwas eingetragen.", () => Object.keys(D.tage).filter(aktiv).length >= 21],
-    ["tage66", "🏡", "66 Gartentage", "So lange dauert eine Gewohnheit im Mittel.", () => Object.keys(D.tage).filter(aktiv).length >= 66]
+    ["tage66", "🏡", "66 Gartentage", "Im Mittel wurde eine Gewohnheit nach 66 Tagen automatisch.", () => Object.keys(D.tage).filter(aktiv).length >= 66]
   ];
 
   // ---------- Garten (SVG) ----------

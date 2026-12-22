@@ -190,14 +190,15 @@ def baue_kapitel(k, index):
     return ziel
 
 
-def svg_inline(name, cls="ill"):
+def svg_inline(name, cls="ill", praefix=""):
     p = ILL / f"kluglinge-{name}.svg"
     s = p.read_text(encoding="utf-8")
     s = re.sub(r"<\?xml[^>]*\?>", "", s)
     s = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r"\1", s, count=1)
-    s = re.sub(r'id="([^"]+)"', lambda m: f'id="{name}-{m.group(1)}"', s)
-    s = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{name}-{m.group(1)})", s)
-    s = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{name}-{m.group(1)}"', s)
+    v = praefix + name
+    s = re.sub(r'id="([^"]+)"', lambda m: f'id="{v}-{m.group(1)}"', s)
+    s = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{v}-{m.group(1)})", s)
+    s = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{v}-{m.group(1)}"', s)
     return s.replace("<svg", f'<svg class="{cls}" aria-hidden="true"', 1)
 
 
@@ -216,9 +217,25 @@ def animiere(soup):
     return n
 
 
+def tour_html(start=0):
+    sys.path.insert(0, str(ROOT / "tools"))
+    from tour import FOLIEN
+    folien = "".join(
+        f'''<section class="t-folie" style="--f:{farbe}"><div class="t-inhalt">
+<div class="t-bild">{svg_inline(bild, "t-svg", "tour-")}</div><h2>{titel}</h2>{text}{extra}</div></section>'''
+        for bild, farbe, titel, text, extra in FOLIEN)
+    return f'''<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Vorstellung der App" data-start="{start}" hidden>
+<div class="t-kopf"><b>So funktioniert Klug versorgt</b><button type="button" class="t-ueber">Überspringen</button></div>
+<div class="t-bahn">{folien}</div>
+<div class="t-fuss"><button type="button" class="t-knopf t-zurueck">Zurück</button><div class="t-punkte"></div><button type="button" class="t-knopf t-weiter">Weiter</button></div>
+</div>'''
+
+
 def seite_mit_svgs(name):
     html = (WEB / name).read_text(encoding="utf-8")
     html = re.sub(r"\{\{SVG:([\w-]+)\}\}", lambda m: svg_inline(m.group(1)), html)
+    from tour import GARTEN_START
+    html = html.replace("{{TOUR}}", tour_html(GARTEN_START))
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)
     return str(soup)
@@ -237,6 +254,7 @@ def baue_start():
     html = vorlage.replace("{{KACHELN}}", "".join(kacheln))
     html = html.replace("{{HELD}}", svg_inline("s01-familie-erwartet", "held-bild"))
     html = html.replace("{{GARTEN}}", svg_inline("e06-darmgarten"))
+    html = html.replace("{{TOUR}}", tour_html(0))
     soup = BeautifulSoup(html, "html.parser")
     animiere(soup)
     (OUT / "index.html").write_text(str(soup), encoding="utf-8")
