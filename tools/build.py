@@ -184,6 +184,14 @@ def baue_kapitel(k, index):
         })
 
     einklappen(soup, body)
+    # Bundesland-Karten: jede klappt nur ihr eigenes Land auf
+    for inh in body.select("article.karte.land > .inhalt"):
+        land = text_of(inh.find_parent("article").find("h3") or inh)
+        d = soup.new_tag("details", attrs={"class": "app-mehr app-land"})
+        sm = soup.new_tag("summary")
+        sm.string = f"Was gilt in {land}?"
+        inh.wrap(d)
+        d.insert(0, sm)
     animiere(soup)
 
     # App-Leiste

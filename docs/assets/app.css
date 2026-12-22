@@ -87,3 +87,8 @@
   .app-kl-lesen svg,.app-kl-winken svg{width:100%;height:auto;display:block}
   .app-kl-winken{width:150px;margin:0 auto 2px}
 }
+@media screen{
+  details.app-land dl{display:block!important;margin:4px 0 6px!important}
+  details.app-land dt{font-weight:700;margin:10px 0 2px!important;color:#5b3d38}
+  details.app-land dd{margin:0!important;overflow-wrap:anywhere}
+}
