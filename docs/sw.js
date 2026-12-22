@@ -1,5 +1,5 @@
 // Offline-Modus: alle Seiten werden beim ersten Besuch gespeichert.
-const CACHE = "klug-versorgt-955c795d55";
+const CACHE = "klug-versorgt-8157c68c9c";
 const DATEIEN = ["./", "assets/anim.js", "assets/app.css", "assets/app.js", "assets/fonts.css", "assets/fonts/Lora-Italic.woff2", "assets/fonts/Lora.woff2", "assets/fonts/Poppins-Italic.woff2", "assets/fonts/Poppins-Medium.woff2", "assets/fonts/Poppins-Regular.woff2", "assets/fonts/Poppins-SemiBold.woff2", "assets/garten.css", "assets/garten.js", "assets/icons/icon-180.png", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/start.css", "assets/start.js", "garten.html", "index.html", "kapitel/bewegung-schlaf.html", "kapitel/ernaehrung.html", "kapitel/good-to-know.html", "kapitel/medikamente.html", "manifest.webmanifest", "suche.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));

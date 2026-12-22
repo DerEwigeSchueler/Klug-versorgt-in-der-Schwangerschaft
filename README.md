@@ -8,7 +8,8 @@ Illustrationen: die „Kluglinge“ von Jasmin.
 - Startseite mit den vier Kapiteln und Volltextsuche über alle Kapitel
 - Kästen wie „Für Fachpersonen“, „Die Studien dahinter“ und Quellenabgleich klappen erst auf Antippen auf
 - Ausfüllfelder, Häkchen und Tracker speichern sich nur auf dem eigenen Gerät (localStorage)
-- „Mein Garten“: Bewegung und Teller notieren, Mini-Gewohnheiten abhaken, Wochenauswertung, Abzeichen; jeder Tag wird eine Pflanze
+- „Mein Garten“: Bewegung und Teller notieren, Wochenauswertung, Wochenrückblick, Abzeichen; jeder Tag wird eine Pflanze, Pause-Tage reißen nichts
+- „Gewohnheits-Werkstatt“ nach der Checkliste „Volition fördern“: eigene Gewohnheit in 6 Schritten (Ziel & Warum, Mini-Version & Wenn-Dann, Hindernisse & Plan B, Selbstbild, Feiern, Wer geht mit?)
 - Sanft animierte Kluglinge (respektiert „Bewegung reduzieren“)
 - Offline nutzbar und auf dem Startbildschirm installierbar
 

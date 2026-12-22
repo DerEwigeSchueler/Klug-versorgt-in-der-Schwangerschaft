@@ -6,9 +6,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   // ---------- Daten ----------
-  const leer = () => ({v: 1, name: "", gw: ["spaziergang", "tablette"], tage: {}, abz: {}});
+  const leer = () => ({v: 2, name: "", gw: [], plaene: {}, tage: {}, abz: {}, rueck: {}});
   let D;
   try { D = Object.assign(leer(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { D = leer(); }
+  D.plaene ||= {}; D.rueck ||= {};
   const speichern = () => localStorage.setItem(KEY, JSON.stringify(D));
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -45,24 +46,34 @@
   ];
   const AMPEL = {g: "gut belegt", y: "teilweise belegt", o: "kaum untersucht"};
 
+  // Alte Vorauswahl ohne Plan in Pläne umwandeln (Einträge bleiben erhalten)
+  D.gw = D.gw.filter(id => {
+    if (D.plaene[id]) return true;
+    const g = GEWOHNHEITEN.find(x => x[0] === id); if (!g) return false;
+    D.plaene[id] = {name: g[1], dann: g[2], quelle: id};
+    return true;
+  });
+
   // ---------- Punkte ----------
   function tropfen(s) {
     const t = D.tage[s]; if (!t) return 0;
     const min = t.bew.reduce((a, b) => a + b.m, 0);
     const p = Math.min(4, Math.floor(min / 10));
     const teller = Object.values(t.teller).reduce((a, m) => a + Object.values(m).filter(Boolean).length, 0);
-    const gw = Object.entries(t.gw).filter(([k, v]) => v && D.gw.includes(k)).length * 2;
+    const gw = Object.entries(t.gw).filter(([k, v]) => v && D.gw.includes(k)).length * 2;   // Mini-Version zählt voll
     return p + Math.min(teller, 6) + gw + Math.min(t.pfl.length, 3);
   }
   const minuten = s => (D.tage[s]?.bew || []).reduce((a, b) => a + b.m, 0);
   const aktiv = s => tropfen(s) > 0;
+  const pause = s => !!D.tage[s]?.pause;
 
   // Kette: ein einzelner verpasster Tag ist erlaubt (Lally 2010), zwei hintereinander beenden sie.
   function kette() {
     let n = 0, luecke = 0, s = heute;
-    if (!aktiv(s)) s = plus(s, -1);      // heute noch offen: zählt nicht als Lücke
+    if (!aktiv(s) && !pause(s)) s = plus(s, -1);      // heute noch offen: zählt nicht als Lücke
     for (let i = 0; i < 400; i++, s = plus(s, -1)) {
       if (aktiv(s)) { n++; luecke = 0; }
+      else if (pause(s)) continue;          // Pause-Tag: zählt nicht, reißt aber auch nichts
       else if (++luecke >= 2) break;
     }
     return n;
@@ -83,6 +94,12 @@
       const ks = Object.keys(D.tage).filter(aktiv).sort();
       return ks.some((s, i) => i > 0 && plus(ks[i - 1], 2) <= s);
     }],
+    ["plan", "🛠️", "Plan geschmiedet", "Deine erste Gewohnheit selbst geplant.", () => Object.values(D.plaene).some(p => p.wann && p.mini)],
+    ["planb", "☂️", "Plan B", "Du weißt, was du tust, wenn etwas dazwischenkommt.", () => Object.values(D.plaene).some(p => p.planB)],
+    ["mini", "🐣", "Mini zählt", "An einem schweren Tag die Mini-Version gemacht.", () => Object.values(D.tage).some(t => Object.values(t.gw).includes("mini"))],
+    ["team", "🤝", "Gemeinsam", "Jemanden zu deinem Plan eingeladen.", () => Object.values(D.plaene).some(p => p.wer)],
+    ["pause", "🌙", "Gut für mich gesorgt", "Einen Pause-Tag genommen, statt dich zu quälen.", () => Object.values(D.tage).some(t => t.pause)],
+    ["rueck", "🪞", "Rückblick", "Einen Wochenrückblick geschrieben.", () => Object.values(D.rueck).some(r => Object.values(r).some(v => v && v.trim()))],
     ["tage21", "🌳", "21 Gartentage", "An 21 Tagen etwas eingetragen.", () => Object.keys(D.tage).filter(aktiv).length >= 21],
     ["tage66", "🏡", "66 Gartentage", "So lange dauert eine Gewohnheit im Mittel.", () => Object.keys(D.tage).filter(aktiv).length >= 66]
   ];
@@ -142,6 +159,7 @@
       const stufe = t === 0 ? 0 : t < 3 ? 1 : t < ZIEL ? 2 : t < 9 ? 3 : 4;
       const x = 14 + (TAGE - 1 - i) * 23;
       const p = pflanze(x, boden, stufe, 11 + d.split("-").join("") % 997, d === tag);
+      if (pause(d) && t === 0) p.innerHTML += `<text x="${x}" y="${boden - 8}" text-anchor="middle" font-size="12">🌙</text>`;
       if (d === tag && neu) { p.classList.add("wachsen"); }
       svg.appendChild(p);
       if (d === tag) {
@@ -178,8 +196,10 @@
     $("g-balken").style.width = Math.min(100, t / ZIEL * 100) + "%";
     $("g-datum").textContent = tag === heute ? "Heute, " + fmt(tag) : fmt(tag);
     $("g-tag-vor").disabled = tag >= heute;
+    $("g-pause").setAttribute("aria-pressed", pause(tag) ? "true" : "false");
+    $("g-pause").textContent = pause(tag) ? "🌙 Pause-Tag (antippen zum Aufheben)" : "🌙 Heute ist ein Pause-Tag";
     const n = D.name ? ", " + D.name : "";
-    const gruss = t === 0 ? `Schön, dass du da bist${n}.` :
+    const gruss = pause(tag) ? `Heute ist Pause${n}. Dein Garten wartet geduldig. 🌙` : t === 0 ? `Schön, dass du da bist${n}.` :
       t < ZIEL ? `Gut gemacht${n}! Noch ${ZIEL - t} Tropfen bis zum Tagesziel.` :
       `Tagesziel geschafft${n}! Dein Garten blüht. 🌸`;
     $("g-gruss").textContent = gruss;
@@ -259,30 +279,197 @@
 
   function gewohnheiten() {
     const h = $("g-gw-heute"); h.innerHTML = "";
-    if (!D.gw.length) h.innerHTML = `<p class="g-leer">Noch keine gewählt. Tipp unten auf „Gewohnheiten auswählen“.</p>`;
+    if (!D.gw.length) h.innerHTML = `<p class="g-leer">Noch keine Gewohnheit. Plane deine eigene oder hol dir eine Idee aus der Broschüre. Starte mit einer.</p>`;
     D.gw.forEach(id => {
-      const g = GEWOHNHEITEN.find(x => x[0] === id); if (!g) return;
-      const an = !!T(tag).gw[id];
-      const b = document.createElement("button"); b.type = "button"; b.className = "g-gw";
-      b.setAttribute("aria-pressed", an ? "true" : "false");
-      b.innerHTML = `<span class="haken">${an ? "✓" : ""}</span><span><b>${esc(g[1])}</b><small>${esc(g[2])}</small></span>`;
-      b.onclick = () => {
-        T(tag).gw[id] = !an; speichern();
-        if (!an) { huepf(); toast(["Geschafft! Jede Wiederholung macht den Weg im Gehirn breiter.", "Häkchen! Genau so werden Gewohnheiten automatisch.", "Super. Klein anfangen ist der Trick."][Math.floor(Math.random() * 3)]); }
-        alles(!an);
+      const p = D.plaene[id]; if (!p) return;
+      const st = T(tag).gw[id];               // "voll", "mini", true (alt) oder leer
+      const d = document.createElement("div"); d.className = "g-gw" + (st ? " fertig" : "");
+      const wenn = p.wann ? `Wenn ${p.wann}, dann ${p.dann || p.name}` : (p.dann || "");
+      d.innerHTML = `<div class="g-gw-text"><b>${esc(p.name)}</b><small>${esc(wenn)}${p.wo ? " · " + esc(p.wo) : ""}</small>
+        ${p.warum ? `<small class="warum">💗 ${esc(p.warum)}</small>` : ""}</div>
+        <div class="g-gw-knoepfe"><button type="button" class="voll" aria-pressed="${st === "voll" || st === true}">✓ Geschafft</button>
+        <button type="button" class="mini" aria-pressed="${st === "mini"}" title="${esc(p.mini || "die kleinste Version")}">🐣 Mini</button></div>
+        <button type="button" class="g-gw-plan" aria-label="Plan ansehen und ändern">Plan ✎</button>`;
+      const setz = wert => {
+        const neu = T(tag).gw[id] === wert || (wert === "voll" && T(tag).gw[id] === true) ? false : wert;
+        T(tag).gw[id] = neu; speichern();
+        if (neu) {
+          huepf();
+          toast(neu === "mini" ? `Mini zählt voll! ${p.mini ? "(" + p.mini + ") " : ""}So bleibt der Weg im Gehirn offen.` :
+            (p.belohnung ? `Geschafft! Zeit für deine Belohnung: ${p.belohnung} 🎉` :
+            ["Geschafft! Jede Wiederholung macht den Weg im Gehirn breiter.", "Häkchen! Genau so werden Gewohnheiten automatisch.", "Super. Klein anfangen ist der Trick."][Math.floor(Math.random() * 3)]));
+        }
+        alles(!!neu);
       };
-      h.appendChild(b);
+      d.querySelector(".voll").onclick = () => setz("voll");
+      d.querySelector(".mini").onclick = () => setz("mini");
+      d.querySelector(".g-gw-plan").onclick = () => werkstatt(id);
+      h.appendChild(d);
     });
+    $("g-gw-neu").disabled = D.gw.length >= 3;
+    $("g-gw-neu").textContent = D.gw.length >= 3 ? "Drei Gewohnheiten sind genug für den Anfang 🌱" : "+ Eigene Gewohnheit planen";
     const w = $("g-gw-wahl"); w.innerHTML = "";
     GEWOHNHEITEN.forEach(([id, name, wenn, amp]) => {
-      const l = document.createElement("label");
-      const c = document.createElement("input"); c.type = "checkbox"; c.checked = D.gw.includes(id);
-      c.disabled = !c.checked && D.gw.length >= 3;
-      c.onchange = () => { D.gw = c.checked ? [...D.gw, id] : D.gw.filter(x => x !== id); speichern(); alles(); };
-      l.appendChild(c);
-      const s = document.createElement("span");
-      s.innerHTML = `<b>${esc(name)}</b> <span class="amp ${amp}">${AMPEL[amp]}</span><br><small>${esc(wenn)}</small>`;
-      l.appendChild(s); w.appendChild(l);
+      const aktivSchon = D.gw.some(g => D.plaene[g]?.quelle === id);
+      const b = document.createElement("button"); b.type = "button"; b.className = "g-idee";
+      b.disabled = aktivSchon || D.gw.length >= 3;
+      b.innerHTML = `<b>${esc(name)}</b> <span class="amp ${amp}">${AMPEL[amp]}</span><small>${esc(wenn)}</small>${aktivSchon ? "<em>schon dabei ✓</em>" : ""}`;
+      b.onclick = () => {
+        const m = wenn.match(/^(?:Wenn|Nachdem) (.+?), (?:dann )?(.+)$/);
+        werkstatt(null, {name, wann: m ? m[1].replace(/^ich /, "ich ") : "", dann: m ? m[2].replace(/\.$/, "") : wenn, quelle: id});
+      };
+      w.appendChild(b);
+    });
+  }
+
+  // ---------- Gewohnheits-Werkstatt (Volition: von der Absicht zur Handlung) ----------
+  const WARUM = ["für mein Baby", "für meinen Blutzucker", "mehr Energie", "besser schlafen", "weniger Stress", "mich wohlfühlen", "Vorbild sein"];
+  const ANKER = ["ich vom Frühstück aufstehe", "ich vom Mittagessen aufstehe", "ich vom Abendessen aufstehe", "ich mir die Zähne putze", "ich Feierabend mache", "ich den Wasserkocher anschalte", "ich ins Bett gehe"];
+  const HINDERNISSE = ["müde", "Übelkeit", "keine Lust", "Sorgen im Kopf", "Regen", "Besuch", "volle Tage", "Rückenschmerzen", "vergessen"];
+  const BELOHNUNG = ["Lieblingslied", "Häkchen setzen", "Tasse Tee", "„Gut gemacht“ zu mir sagen", "kurz die Sonne genießen", "jemandem erzählen"];
+  const ROLLEN = ["macht mit", "erinnert mich freundlich", "fragt nach, wie es läuft", "freut sich mit mir"];
+  const SCHRITTE = [
+    {t: "Was möchtest du?", f: "#c9bcec", bild: "w1", ampel: ["g", "Zuversicht ist einer der stärksten Motoren fürs Dranbleiben (HAPA, Zhang et al. 2019, 95 Studien)."],
+      html: p => `<p class="w-frage">Gib deiner Gewohnheit einen Namen.</p>
+        <input class="g-feld" data-f="name" maxlength="50" placeholder="z. B. Abendrunde, Gemüse zuerst" value="${esc(p.name || "")}">
+        <p class="w-frage">Was genau möchtest du tun? Möglichst konkret.</p>
+        <textarea class="g-feld" data-f="ziel" rows="2" maxlength="200" placeholder="z. B. an 5 Abenden pro Woche 10 Minuten spazieren gehen">${esc(p.ziel || "")}</textarea>
+        <p class="w-frage">Warum ist dir das wichtig?</p>
+        <div class="g-chips" data-chips="warum">${WARUM.map(w => `<button type="button" class="g-chip" aria-pressed="${(p.warum || "").includes(w)}">${w}</button>`).join("")}</div>
+        <input class="g-feld" data-f="warum" maxlength="120" placeholder="oder mit deinen Worten" value="${esc(p.warum || "")}">
+        <p class="w-frage">Wie sicher bist du, dass du das schaffst? <output id="w-zv">${p.zuversicht ?? 7}</output>/10</p>
+        <input type="range" min="0" max="10" data-f="zuversicht" value="${p.zuversicht ?? 7}" class="w-regler">
+        <p class="w-tipp" id="w-zv-tipp"></p>`},
+    {t: "Klein anfangen und festlegen", f: "#a9d8bf", ampel: ["g", "Wenn-Dann-Pläne mit festem Auslöser, Ort und Zeit: mittlerer Effekt (Gollwitzer & Sheeran 2006, 94 Studien)."],
+      html: p => `<p class="w-frage">Deine Mini-Version: so klein, dass sie auch an müden Tagen klappt.</p>
+        <input class="g-feld" data-f="mini" maxlength="80" placeholder="z. B. einmal um das Haus gehen" value="${esc(p.mini || "")}">
+        <p class="w-frage">Wann? Häng es an etwas, das du sowieso tust.</p>
+        <div class="w-satz"><b>Wenn</b><input class="g-feld" data-f="wann" maxlength="80" list="w-anker" placeholder="ich vom Abendessen aufstehe" value="${esc(p.wann || "")}"></div>
+        <datalist id="w-anker">${ANKER.map(a => `<option value="${a}">`).join("")}</datalist>
+        <div class="g-chips klein" data-setze="wann">${ANKER.slice(0, 5).map(a => `<button type="button" class="g-chip">${a.replace(/^ich /, "")}</button>`).join("")}</div>
+        <div class="w-satz"><b>dann</b><input class="g-feld" data-f="dann" maxlength="100" placeholder="gehe ich 10 Minuten um den Block" value="${esc(p.dann || "")}"></div>
+        <div class="w-zwei"><label>Wo?<input class="g-feld" data-f="wo" maxlength="50" placeholder="Runde um den Block" value="${esc(p.wo || "")}"></label>
+        <label>Wie lange?<input class="g-feld" data-f="dauer" maxlength="30" placeholder="10 Minuten" value="${esc(p.dauer || "")}"></label></div>`},
+    {t: "Was könnte dazwischenkommen?", f: "#f8c5a2", ampel: ["y", "Ein Plan für Hindernisse hilft, in Studien zur Bewegung aber nicht immer mehr als ein Wenn-Dann-Plan allein."],
+      html: p => `<p class="w-frage">Was könnte dich aufhalten? Tipp alles an, was passt.</p>
+        <div class="g-chips" data-chips="hind">${HINDERNISSE.map(w => `<button type="button" class="g-chip" aria-pressed="${(p.hind || "").includes(w)}">${w}</button>`).join("")}</div>
+        <input class="g-feld" data-f="hind" maxlength="120" placeholder="oder mit deinen Worten" value="${esc(p.hind || "")}">
+        <p class="w-frage">Dein Plan B</p>
+        <div class="w-satz"><b>Wenn</b><input class="g-feld" data-f="planBwenn" maxlength="80" placeholder="es regnet" value="${esc(p.planBwenn || "")}"></div>
+        <div class="w-satz"><b>dann</b><input class="g-feld" data-f="planB" maxlength="100" placeholder="mache ich 10 Minuten Yoga im Wohnzimmer" value="${esc(p.planB || "")}"></div>
+        <p class="w-frage">Welche Situation hat dich bisher immer rausgebracht, und was machst du diesmal anders?</p>
+        <textarea class="g-feld" data-f="anders" rows="2" maxlength="200">${esc(p.anders || "")}</textarea>
+        <p class="w-tipp">Und wenn gar nichts geht: Nimm dir einen Pause-Tag. Dein Garten wartet.</p>`},
+    {t: "Passt das zu dir?", f: "#f3b9c8", ampel: ["y", "Selbst gewählte Gewohnheiten werden eher automatisch; bisher gibt es dazu aber nur wenige Studien."],
+      html: p => `<p class="w-frage">Vervollständige den Satz:</p>
+        <div class="w-satz"><b>Ich bin jemand, die</b><input class="g-feld" data-f="selbst" maxlength="100" placeholder="gut für sich und ihr Baby sorgt" value="${esc(p.selbst || "")}"></div>
+        <label class="w-check"><input type="checkbox" data-f="gewaehlt" ${p.gewaehlt ? "checked" : ""}> Ich habe mir das selbst ausgesucht, nicht weil ich muss.</label>
+        <p class="w-frage">Was brauchst du, damit du dir selbst treu bleibst, auch wenn es mal unbequem wird?</p>
+        <textarea class="g-feld" data-f="treu" rows="2" maxlength="200">${esc(p.treu || "")}</textarea>`},
+    {t: "Kleine Erfolge feiern", f: "#f6db82", ampel: ["g", "Fortschritt festhalten wirkt, am stärksten, wenn man ihn aufschreibt oder erzählt (Harkin et al. 2016, 138 Studien)."],
+      html: p => `<p class="w-frage">Wie feierst du, wenn du es geschafft hast?</p>
+        <div class="g-chips" data-setze="belohnung">${BELOHNUNG.map(w => `<button type="button" class="g-chip">${w}</button>`).join("")}</div>
+        <input class="g-feld" data-f="belohnung" maxlength="60" placeholder="meine Belohnung" value="${esc(p.belohnung || "")}">
+        <p class="w-frage">Was würde dir helfen, auch an schwierigen Tagen dranzubleiben?</p>
+        <textarea class="g-feld" data-f="hilft" rows="2" maxlength="200">${esc(p.hilft || "")}</textarea>
+        <p class="w-tipp">Jedes Häkchen in deinem Garten ist schon ein kleines Fest. 🌸</p>`},
+    {t: "Wer geht mit?", f: "#b4d6eb", ampel: ["y", "Unterstützung hängt mit mehr Bewegung zusammen, aber nur schwach (Laird et al. 2016). Ganz freiwillig."],
+      html: p => `<p class="w-frage">Magst du jemanden einladen? Ganz freiwillig. Manches macht man lieber allein, und das ist völlig in Ordnung.</p>
+        <input class="g-feld" data-f="wer" maxlength="40" placeholder="z. B. Partner, Schwester, Freundin" value="${esc(p.wer || "")}">
+        <div class="g-chips" data-chips="rolle">${ROLLEN.map(w => `<button type="button" class="g-chip" aria-pressed="${(p.rolle || "").includes(w)}">${w}</button>`).join("")}</div>
+        <input type="hidden" data-f="rolle" value="${esc(p.rolle || "")}">
+        <label class="w-check"><input type="checkbox" data-f="erzaehlt" ${p.erzaehlt ? "checked" : ""}> Ich erzähle dieser Person von meinem Plan.</label>
+        <button type="button" class="knopf-leise" id="w-teilen">Plan als Nachricht teilen</button>`}
+  ];
+  let wPlan = null, wId = null, wSchritt = 0;
+  const dlg = $("g-werkstatt");
+  function werkstatt(id, vorlage) {
+    wId = id; wPlan = Object.assign({}, id ? D.plaene[id] : vorlage || {}); wSchritt = 0;
+    zeigeSchritt();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  function liesSchritt() {
+    $("w-schritt").querySelectorAll("[data-f]").forEach(e => {
+      wPlan[e.dataset.f] = e.type === "checkbox" ? e.checked : e.type === "range" ? +e.value : e.value.trim();
+    });
+  }
+  function zeigeSchritt() {
+    const S = SCHRITTE[wSchritt];
+    $("w-punkte").innerHTML = SCHRITTE.map((x, i) => `<li class="${i < wSchritt ? "fertig" : i === wSchritt ? "jetzt" : ""}" style="--f:${x.f}" title="${x.t}"></li>`).join("");
+    $("w-schritt").innerHTML = `<p class="kicker">Schritt ${wSchritt + 1} von ${SCHRITTE.length}</p><h2>${S.t}</h2>${S.html(wPlan)}
+      <p class="w-ampel"><span class="amp ${S.ampel[0]}">${AMPEL[S.ampel[0]]}</span> ${S.ampel[1]}</p>`;
+    $("w-schritt").style.setProperty("--f", S.f);
+    $("w-zurueck").style.visibility = wSchritt ? "visible" : "hidden";
+    $("w-weiter").textContent = wSchritt === SCHRITTE.length - 1 ? "Plan speichern 🌱" : "Weiter";
+    if (wId && wSchritt === SCHRITTE.length - 1) {
+      const raus = document.createElement("button"); raus.type = "button"; raus.className = "w-raus";
+      raus.textContent = "Diese Gewohnheit aus meiner Liste nehmen";
+      raus.onclick = () => { dlg.close(); beende(wId); toast("Erledigt. Deine bisherigen Häkchen bleiben im Garten."); };
+      $("w-schritt").appendChild(raus);
+    }
+    const box = $("w-schritt");
+    // Mehrfachauswahl-Chips schreiben in ihr Textfeld
+    box.querySelectorAll("[data-chips]").forEach(c => c.addEventListener("click", e => {
+      const b = e.target.closest(".g-chip"); if (!b) return;
+      const f = box.querySelector(`[data-f="${c.dataset.chips}"]`);
+      let teile = f.value.split(/,\s*/).filter(Boolean);
+      const an = b.getAttribute("aria-pressed") === "true";
+      teile = an ? teile.filter(x => x !== b.textContent) : [...teile, b.textContent];
+      b.setAttribute("aria-pressed", String(!an)); f.value = teile.join(", ");
+    }));
+    box.querySelectorAll("[data-setze]").forEach(c => c.addEventListener("click", e => {
+      const b = e.target.closest(".g-chip"); if (!b) return;
+      const f = box.querySelector(`[data-f="${c.dataset.setze}"]`);
+      f.value = c.dataset.setze === "wann" ? "ich " + b.textContent : b.textContent;
+    }));
+    const r = box.querySelector(".w-regler");
+    if (r) { const tipp = () => { $("w-zv").textContent = r.value; $("w-zv-tipp").textContent = r.value < 7 ? "Unter 7? Mach den Schritt noch kleiner. Das ist kein Rückschritt, sondern der Trick." : "Prima, das klingt machbar."; }; r.oninput = tipp; tipp(); }
+    const t = $("w-teilen");
+    if (t) t.onclick = () => { liesSchritt(); teilen(wPlan); };
+    const erstes = box.querySelector("input:not([type=hidden]),textarea"); if (erstes && !wPlan.name && wSchritt === 0) setTimeout(() => erstes.focus(), 60);
+  }
+  function plantext(p) {
+    return [`Mein Dranbleib-Plan: ${p.name}`, p.warum && `Warum: ${p.warum}`, p.wann && `Wenn ${p.wann}, dann ${p.dann || p.name}.`,
+      p.mini && `Mini-Version: ${p.mini}`, p.planB && `Plan B: Wenn ${p.planBwenn || "etwas dazwischenkommt"}, dann ${p.planB}.`,
+      p.wer && `Ich würde mich freuen, wenn du ${p.rolle || "mitmachst"}. 💗`].filter(Boolean).join("\n");
+  }
+  function teilen(p) {
+    const text = plantext(p);
+    if (navigator.share) navigator.share({text}).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Plan kopiert. Du kannst ihn jetzt in eine Nachricht einfügen."), () => toast(text));
+    else toast(text);
+  }
+  $("w-zurueck").onclick = () => { liesSchritt(); if (wSchritt > 0) { wSchritt--; zeigeSchritt(); } };
+  $("w-weiter").onclick = () => {
+    liesSchritt();
+    if (wSchritt === 0 && !wPlan.name) { toast("Gib deiner Gewohnheit zuerst einen Namen."); return; }
+    if (wSchritt < SCHRITTE.length - 1) { wSchritt++; zeigeSchritt(); $("w-schritt").scrollTop = 0; return; }
+    const id = wId || "p" + Date.now().toString(36);
+    D.plaene[id] = wPlan;
+    if (!D.gw.includes(id)) D.gw.push(id);
+    speichern(); dlg.close ? dlg.close() : dlg.removeAttribute("open");
+    feiern(wId ? "Plan aktualisiert. 🌱" : `Dein Plan für „${wPlan.name}“ steht! Viel Freude beim Dranbleiben.`);
+    alles(true);
+  };
+  $("g-gw-neu").onclick = () => werkstatt(null, {});
+
+  // Gewohnheit beenden (aus dem Plan heraus)
+  function beende(id) { D.gw = D.gw.filter(x => x !== id); speichern(); alles(); }
+
+  // Pause-Tag
+  $("g-pause").onclick = () => {
+    const t = T(tag); t.pause = !t.pause; speichern();
+    if (t.pause) toast("Pause ist auch Fürsorge. Deine Kette bleibt, dein Garten wartet. 🌙");
+    alles();
+  };
+
+  // Wochenrückblick
+  function rueckblick() {
+    const w = montag(tag), r = D.rueck[w] || {};
+    document.querySelectorAll("[data-r]").forEach(t => {
+      t.value = r[t.dataset.r] || "";
+      t.oninput = () => { (D.rueck[w] ||= {})[t.dataset.r] = t.value; speichern(); };
+      t.onblur = () => { if (t.value.trim()) abzeichen(); };
     });
   }
 
@@ -347,7 +534,7 @@
     }
   }
 
-  function alles(neu) { kopf(neu); bewegung(); essen(); gewohnheiten(); woche(); abzeichen(); }
+  function alles(neu) { kopf(neu); bewegung(); essen(); gewohnheiten(); woche(); rueckblick(); abzeichen(); }
 
   // Tag wechseln (nachtragen)
   $("g-tag-zurueck").onclick = () => { tag = plus(tag, -1); letzterStand = null; alles(); };

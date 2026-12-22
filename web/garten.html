@@ -33,6 +33,7 @@
     </div>
     <div class="g-balken" aria-hidden="true"><i id="g-balken"></i></div>
     <p class="g-datum" id="g-datum"></p>
+    <button class="g-pause" id="g-pause" type="button" aria-pressed="false">🌙 Heute ist ein Pause-Tag</button>
   </section>
 
   <!-- 1 Bewegung -->
@@ -71,13 +72,14 @@
     </details>
   </section>
 
-  <!-- 3 Mikrogewohnheiten -->
+  <!-- 3 Gewohnheiten -->
   <section class="g-karte" id="gewohnheiten">
     <div class="g-kopf"><div class="g-bild">{{SVG:s12-mini-schritte}}</div>
-      <div><p class="kicker">Meine Mini-Gewohnheiten</p><h2>Klein, aber jeden Tag</h2></div></div>
-    <p class="g-klein">Wähle bis zu drei. Jede hängt an etwas, das du sowieso tust (Wenn-Dann).</p>
+      <div><p class="kicker">Meine Gewohnheiten</p><h2>Klein, aber jeden Tag</h2></div></div>
     <div id="g-gw-heute" class="g-gw-heute"></div>
-    <details class="app-mehr g-mehr" id="g-gw-wahl-box"><summary>Gewohnheiten auswählen</summary>
+    <button class="g-haupt g-neu" id="g-gw-neu" type="button">+ Eigene Gewohnheit planen</button>
+    <details class="app-mehr g-mehr" id="g-gw-wahl-box"><summary>Ideen aus der Broschüre</summary>
+      <p class="g-klein">Tipp eine Idee an. Du passt sie danach in der Werkstatt an dein Leben an.</p>
       <div id="g-gw-wahl" class="g-gw-wahl"></div>
     </details>
   </section>
@@ -89,6 +91,15 @@
     <div class="g-woche" id="g-woche"></div>
     <p class="g-legende"><i class="lb"></i> Bewegung (Minuten) <i class="lt"></i> Teller-Häkchen <i class="lg"></i> Gewohnheiten</p>
     <div id="g-feedback" class="g-feedback"></div>
+    <div class="g-rueck">
+      <h3 class="g-unter">Mein Wochenrückblick</h3>
+      <p class="g-klein">Zwei Minuten am Sonntag. Nicht bewerten, nur bemerken.</p>
+      <label>Was ist mir diese Woche gelungen, auch wenn es klein war?<textarea data-r="gut" rows="2"></textarea></label>
+      <label>Was würde mir helfen, auch an schwierigen Tagen dranzubleiben?<textarea data-r="hilft" rows="2"></textarea></label>
+      <label>Welche Situation hat mich rausgebracht, und was mache ich nächstes Mal anders?<textarea data-r="anders" rows="2"></textarea></label>
+      <label>Was brauche ich, damit ich mir selbst treu bleibe, auch wenn es mal unbequem wird?<textarea data-r="treu" rows="2"></textarea></label>
+      <label>Mit wem habe ich über meine Fortschritte gesprochen?<textarea data-r="wem" rows="1"></textarea></label>
+    </div>
   </section>
 
   <!-- 5 Abzeichen -->
@@ -104,6 +115,9 @@
       <p><b>Selbstbeobachtung:</b> In der HealthyMoms-Studie (Schweden) hingen mehr Einträge in der App, vor allem zur Bewegung, mit etwas weniger Gewichtszunahme und besserer Ernährungsqualität zusammen. Kleine Effekte, Auswertung innerhalb der App-Gruppe.<br><span class="amp y">teilweise belegt</span> Henriksson et al. 2022, Sci Rep</p>
       <p><b>Spielelemente:</b> In 16 randomisierten Studien bewegten sich Menschen mit spielerischen Apps etwas mehr (Hedges g = 0,42). Nach dem Ende der Programme wurde der Effekt deutlich kleiner, und viele Studien waren klein.<br><span class="amp y">teilweise belegt</span> Mazeas et al. 2022, J Med Internet Res</p>
       <p><b>Gewohnheiten brauchen Zeit:</b> Bis eine Handlung automatisch lief, dauerte es im Mittel 66 Tage (Spanne 18 bis 254). Ein einzelner ausgelassener Tag schadete nicht. Darum reißt deine Kette erst nach zwei verpassten Tagen hintereinander.<br><span class="amp y">teilweise belegt</span> Lally et al. 2010, Eur J Soc Psychol (kleine Stichprobe)</p>
+      <p><b>Fortschritt festhalten:</b> Wer seinen Fortschritt beobachtet, erreicht Ziele eher (138 Studien, rund 20.000 Menschen). Am stärksten wirkte es, wenn der Fortschritt aufgeschrieben oder anderen erzählt wurde.<br><span class="amp g">gut belegt</span> Harkin et al. 2016, Psychological Bulletin</p>
+      <p><b>Unterstützung:</b> Ermutigung und Mitmachen von Familie und Freunden hängen mit mehr Bewegung zusammen, aber nur schwach und vor allem in Beobachtungsstudien. Darum ist „Wer geht mit?“ eine Einladung, kein Muss.<br><span class="amp y">teilweise belegt</span> Laird et al. 2016 (Jugendliche), Studien mit Schwangeren fehlen weitgehend</p>
+      <p><b>Pause-Tage:</b> Bei Übelkeit, Krankheit oder vollen Tagen pausiert dein Garten, statt zu welken. Dass Pausen der Gewohnheit nicht schaden, wurde nicht eigens untersucht, passt aber zu Lally et al. 2010.<br><span class="amp o">kaum untersucht</span> Erfahrungswissen</p>
       <p><b>Wenn-Dann-Pläne:</b> Konkrete Pläne nach dem Muster „Wenn X, dann Y“ helfen, Vorsätze umzusetzen (mittlerer Effekt, d = 0,65, 94 Studien).<br><span class="amp g">gut belegt</span> Gollwitzer &amp; Sheeran 2006</p>
     </details>
     <details class="karte-info">
@@ -115,6 +129,20 @@
     </details>
   </section>
 </main>
+<dialog class="g-werkstatt" id="g-werkstatt" aria-labelledby="w-titel">
+  <form method="dialog" class="w-form" id="w-form">
+    <div class="w-kopf">
+      <button class="g-knopf" value="abbruch" formnovalidate aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="w-titel" id="w-titel">Gewohnheits-Werkstatt</div>
+      <ol class="w-punkte" id="w-punkte" aria-label="Fortschritt"></ol>
+    </div>
+    <div class="w-schritt" id="w-schritt"></div>
+    <div class="w-fuss">
+      <button type="button" class="knopf-leise" id="w-zurueck">Zurück</button>
+      <button type="button" class="g-haupt" id="w-weiter">Weiter</button>
+    </div>
+  </form>
+</dialog>
 <div class="g-konfetti" id="g-konfetti" aria-hidden="true"></div>
 <div class="g-toast" id="g-toast" role="status" aria-live="polite"></div>
 <script src="assets/garten.js" defer></script>
