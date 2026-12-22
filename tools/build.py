@@ -76,7 +76,6 @@ KAPITEL.append({
     "bild": "o01-alles-im-blick",
     "farbe": "#f6dc94",
     "zoom": True,
-    "entwurf": True,        # erst nach Jasmins Freigabe live
 })
 KAPITEL = [k for k in KAPITEL if MIT_ENTWUERFEN or not k.get("entwurf")]
 

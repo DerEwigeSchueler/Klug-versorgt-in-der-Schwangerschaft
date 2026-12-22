@@ -6,8 +6,8 @@ FOLIEN = [
      "<p class=\"t-unter\">Wissen, das trägt. Gewohnheiten, die wachsen.</p>"
      "<p>Schön, dass du da bist! Diese App begleitet dich durch die Schwangerschaft: mit Wissen, das auf Studien beruht, und mit kleinen Gewohnheiten, die in deinen Alltag passen.</p>"
      "<p>In ein paar Schritten zeigen wir dir, wie alles funktioniert.</p>", ""),
-    ("e05-hebamme-hoerrohr", "#bcdcc6", "Fünf Kapitel",
-     "<p><b>Ernährung &amp; Mikrobiom</b>, <b>Bewegung &amp; Schlaf</b>, <b>Nährstoffe &amp; Medikamente</b>, <b>Good to know</b> mit den großen Mythen und <b>Auf deinen Körper hören</b> zu Beschwerden wie Übelkeit, mit dem Wegweiser „Wann rufe ich an?“.</p>"
+    ("e05-hebamme-hoerrohr", "#bcdcc6", "Sechs Kapitel",
+     "<p><b>Ernährung &amp; Mikrobiom</b>, <b>Bewegung &amp; Schlaf</b>, <b>Nährstoffe &amp; Medikamente</b>, <b>Good to know</b> mit den großen Mythen und <b>Auf deinen Körper hören</b> zu Beschwerden wie Übelkeit, mit dem Wegweiser „Wann rufe ich an?“, und <b>Alles geregelt</b> mit Terminrechner und Fristen.</p>"
      "<p>Tipp auf ein Kapitel, um es zu lesen. Oben rechts öffnet <b>☰</b> das Inhaltsverzeichnis, und <b>←</b> bringt dich zurück zur Startseite.</p>", ""),
     ("e07-wenn-dann", "#f6dc94", "Antippen für mehr",
      "<p>Damit es nicht zu viel auf einmal wird, sind Hintergründe zugeklappt: <b>Die Studien dahinter</b>, <b>Für Fachpersonen</b> und der <b>Quellenabgleich</b>.</p>"
