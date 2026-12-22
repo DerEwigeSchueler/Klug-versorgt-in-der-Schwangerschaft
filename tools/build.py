@@ -262,21 +262,22 @@ def baue_start():
 
 
 def icons():
+    """App-Icon: Tropfi mit Herz (Baby) und Spross (Gewohnheiten wachsen), aus web/assets/icon.svg."""
     import cairosvg
     from PIL import Image
     import io
     d = OUT / "assets/icons"
     d.mkdir(parents=True, exist_ok=True)
-    png = cairosvg.svg2png(url=str(ILL / "kluglinge-e01-mama-schwanger.svg"), output_width=900)
-    figur = Image.open(io.BytesIO(png)).convert("RGBA")
-    figur = figur.crop(figur.getbbox())
+    svg = (WEB / "assets/icon.svg").read_bytes()
     for groesse in (180, 192, 512):
-        bg = Image.new("RGBA", (groesse, groesse), (253, 246, 236, 255))
-        rand = int(groesse * 0.14)
-        f = figur.copy()
-        f.thumbnail((groesse - 2 * rand, groesse - 2 * rand))
-        bg.alpha_composite(f, ((groesse - f.width) // 2, (groesse - f.height) // 2))
-        bg.convert("RGB").save(d / f"icon-{groesse}.png")
+        cairosvg.svg2png(bytestring=svg, write_to=str(d / f"icon-{groesse}.png"), output_width=groesse, output_height=groesse)
+    # Maskierbare Variante: Motiv auf 80 % verkleinert, damit runde Masken nichts abschneiden
+    gross = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg, output_width=512, output_height=512))).convert("RGB")
+    bg = Image.new("RGB", (512, 512), gross.getpixel((4, 4)))
+    klein = gross.resize((410, 410), Image.LANCZOS)
+    bg.paste(klein, (51, 51))
+    bg.save(d / "icon-maskable-512.png")
+    shutil.copy(WEB / "assets/icon.svg", d / "icon.svg")
 
 
 def main():
